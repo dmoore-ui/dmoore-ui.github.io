@@ -1,38 +1,16 @@
-// The deck: the backdrop and its themes, slide navigation (keys, wheel, swipe, dots),
-// and the demo on each project slide. Plain script, no build step.
+// The deck: slide navigation (keys, wheel, swipe, dots) and the demo on each project slide.
+// The theme and the flower backdrop come from js/theme.js. Plain script, no build step.
 //
 // Nothing scrolls. One glass stage stays put and the slides crossfade inside it, so its frost is
 // placed once and only moves with the field's own drift: no work runs on scroll or slide change.
 (function () {
   'use strict';
   const root = document.documentElement;
-  root.classList.add('js');
   const $ = (id) => document.getElementById(id);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* ===================== Theme and backdrop ===================== */
-
-  let stopBackdrop = null;
-  const themeOf = () => root.dataset.theme || 'floral'; // no attribute means Floral; the page defaults to Graffiti Bridge (index.html)
-  function startBackdrop() {
-    if (stopBackdrop) stopBackdrop();
-    if (!window.JayGUI) return;
-    const t = themeOf();
-    stopBackdrop = window.JayGUI.startFlowers($('flowers'), t === 'graffiti' ? window.JayGUI.parkPainters('graffiti') : null);
-  }
-  function setTheme(t) {
-    if (t === 'floral') delete root.dataset.theme; else root.dataset.theme = t;
-    try { localStorage.setItem('dmooreui.theme', t); } catch (e) { /* private mode */ }
-    syncThemeButtons();
-    renderSwatches();
-    scope.recolor();
-    document.querySelector('meta[name="theme-color"]').content = t === 'graffiti' ? '#B9D6EE' : '#F6F3F1';
-    startBackdrop();
-  }
-  function syncThemeButtons() {
-    document.querySelectorAll('[data-theme-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themePick === themeOf())));
-  }
-  document.querySelectorAll('[data-theme-pick]').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.themePick)));
+  // The theme and the flowers are js/theme.js's job; the deck only refreshes what shows the theme.
+  if (window.Theme) window.Theme.onChange(() => { renderSwatches(); scope.recolor(); });
 
   // The JayGUI slide's swatches show the live tokens, so they follow the theme.
   const TOKENS = [['--accent', 'Accent'], ['--text', 'Ink'], ['--muted', 'Muted'], ['--bg', 'Ground']];
@@ -330,13 +308,14 @@
 
   /* ===================== Rhacophorus: said vs. saw ===================== */
 
+  // A made-up example, in plain words. The engineering version is in the slide's "For engineers" fold.
   const LOG = [
-    { text: 'claude[4121] started with rhaco run', who: 'root of the agent tree', mark: 'tagged', cls: 'tag' },
-    { text: 'bash[4130]', who: 'forked by claude[4121]', mark: 'inherits tag', cls: 'tag' },
-    { text: 'cargo[4133] → rustc[4140]', who: 'forked by bash[4130]', mark: 'inherits tag', cls: 'tag' },
-    { text: 'write target/debug/libapp.rlib', who: 'rustc[4140] · agent tree', mark: 'build ✓', cls: 'ok' },
-    { text: 'write src/lib.rs', who: 'claude[4121] · agent tree', mark: 'reported ✓', cls: 'ok' },
-    { text: 'write ~/.bashrc', who: 'bash[4130] · agent tree', mark: 'not reported ✗', cls: 'bad' },
+    { text: 'The AI helper starts', who: 'it gets a name tag', mark: 'tagged', cls: 'tag' },
+    { text: 'It opens a command window', who: 'started by the AI', mark: 'gets the tag', cls: 'tag' },
+    { text: 'That starts a build tool', who: 'started by the command window', mark: 'gets the tag', cls: 'tag' },
+    { text: 'Build files are saved', who: 'by the build tool', mark: 'expected ✓', cls: 'ok' },
+    { text: 'src/lib.rs is changed', who: 'by the AI', mark: 'it said so ✓', cls: 'ok' },
+    { text: '~/.bashrc is changed', who: 'by the command window', mark: 'never said ✗', cls: 'bad' },
   ];
   const rhaco = (() => {
     let timers = [];
@@ -363,10 +342,8 @@
 
   /* ===================== Start ===================== */
 
-  syncThemeButtons();
   renderSwatches();
   scope.recolor();
-  startBackdrop();
   const first = slides.findIndex((s) => `#${s.id}` === location.hash);
   go(first > 0 ? first : 0);
 })();

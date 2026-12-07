@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" class="doc">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How this deck is made · dmoore-ui</title>
+  <meta name="description" content="How Dj's portfolio deck is built: hand-written, a slideshow that doesn't scroll, measured for smoothness, and checked for honest wording." />
+  <meta name="theme-color" content="#B9D6EE" />
+  <script>
+    (function () { var t = 'graffiti'; try { t = localStorage.getItem('dmooreui.theme') || t; } catch (e) {} if (t !== 'floral') document.documentElement.dataset.theme = t; })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="flowers" id="flowers" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="hud hud-top">
+    <a class="glass hud-brand" href="index.html"><span class="orb" aria-hidden="true"></span>dmoore-ui</a>
+    <nav class="glass hud-tools" aria-label="Site">
+      <a class="hud-link" href="index.html">Deck</a>
+      <a class="hud-link" href="jaygui.html">JayGUI</a>
+      <a class="hud-link" href="about.html" aria-current="page">About this deck</a>
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-pick="graffiti" aria-pressed="true">Graffiti Bridge</button>
+        <button type="button" data-theme-pick="floral" aria-pressed="false">Floral</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="doc-main">
+
+    <section class="panel doc-hero">
+      <p class="kicker"><span class="num">i</span> About this deck</p>
+      <h1>How this deck is made</h1>
+      <p class="lede">
+        This portfolio is a slideshow that runs in your web browser. No slideshow app and no template:
+        a few small files, written by hand with Claude, my AI coding partner. Here's how it works, and how we checked it.
+      </p>
+      <div class="actions"><a class="pill primary" href="index.html">← Open the deck</a></div>
+    </section>
+
+    <section class="panel">
+      <h2>Why it doesn't scroll</h2>
+      <p>
+        The first version was one long page you scrolled down. It stuttered. The frosted glass panels have to line up with the
+        flowers behind them, so every time the page scrolled, the computer had to move each panel's blurry picture to match.
+        It was always one step behind, so the glass shook.
+      </p>
+      <p>
+        Now the deck works like a real slideshow. One glass panel stays perfectly still, and only the words inside it change.
+        The glass never has to chase anything.
+      </p>
+      <p>
+        We also slowed down how often the flowers move. They drift about 2 pixels a second. Before, the computer redrew them
+        24 times a second in tiny fractions of a pixel. Now it moves them only when they've travelled a whole pixel, about 3 times
+        a second. It looks the same, and the computer does a fraction of the work.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>Measured, not guessed</h2>
+      <p>
+        We tested on purpose with a slow setup: a computer with no graphics card, where every stutter shows. We counted
+        "slow frames", moments where the picture took too long to update and would look jumpy.
+      </p>
+      <div class="measure">
+        <div><span class="stat-n">~30 → 0</span><span class="stat-l">slow frames in 3 seconds of sitting still</span></div>
+        <div><span class="stat-n">66–94 → 5–10</span><span class="stat-l">slow frames in a full walk through every slide</span></div>
+        <div><span class="stat-n">60</span><span class="stat-l">pictures per second most of the time, the usual screen speed</span></div>
+      </div>
+      <p class="caption">Numbers from our own test runs in a headless Brave browser on this project's Linux machine, December 2026. A normal computer with a graphics card has far more room to spare.</p>
+    </section>
+
+    <section class="panel">
+      <h2>How the words are checked</h2>
+      <ul class="points">
+        <li>Every number on a slide comes from that project's own test records. If we couldn't find where a number came from, we took it out.</li>
+        <li>Anything pretend is labelled. The Rhacophorus log says "Made-up example", and the sound demo says it isn't Bithesis.</li>
+        <li>Every project slide says what doesn't work yet, in the same words the project uses about itself.</li>
+        <li>Plain words first. The technical details are still there, folded under "For engineers".</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>How to use it</h2>
+      <div class="keys">
+        <span><kbd>→</kbd> <kbd>Space</kbd></span><span>Next slide (or scroll down, or swipe up or left)</span>
+        <span><kbd>←</kbd></span><span>Previous slide</span>
+        <span><kbd>Home</kbd> <kbd>End</kbd></span><span>First or last slide</span>
+        <span><kbd>F</kbd></span><span>Full screen, for presenting</span>
+      </div>
+      <p>Every slide has its own link, like <code>dmoore-ui.github.io/#bithesis</code>, so you can send someone straight to one project.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Built for everyone</h2>
+      <ul class="points">
+        <li>Everything works with a keyboard.</li>
+        <li>If your computer asks for less motion, the flowers stop and slides change without sliding.</li>
+        <li>Colours always come with a word or a shape, and the text is easy to read against its background.</li>
+        <li>In high-contrast mode the pictures go away and your system's own colours take over.</li>
+      </ul>
+      <p>The look comes from <a href="jaygui.html">JayGUI, my design language</a>, which has its own page.</p>
+    </section>
+
+    <section class="panel">
+      <h2>What it's made of</h2>
+      <p>No frameworks and no build step: the same files run on GitHub Pages or straight from a folder.</p>
+      <details class="eng" open>
+        <summary>For engineers</summary>
+        <p><code>index.html</code> holds the slides; <code>styles.css</code> the JayGUI tokens and layout; <code>js/jaygui.js</code> the seeded bouquet and pre-blurred frost (ported from Librariusjm, plus whole-pixel drift); <code>js/theme.js</code> the theme switch and backdrop; <code>js/deck.js</code> navigation and demos. Slides are absolutely positioned inside one fixed <code>.glass</code> stage and crossfade with <code>opacity</code>; content rises with one <code>transform</code>. A wheel gesture moves one slide, then waits for the wheel to go quiet so trackpad momentum can't skip slides. The oscilloscope redraws only on change, or every frame while sound plays.</p>
+      </details>
+    </section>
+
+    <p class="doc-foot"><a href="index.html">← Back to the deck</a> · <a href="jaygui.html">The JayGUI design language</a></p>
+  </main>
+
+  <script src="js/jaygui.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

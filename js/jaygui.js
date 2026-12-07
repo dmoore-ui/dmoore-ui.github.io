@@ -46,14 +46,14 @@ function mulberry32(seed) {
 }
 
 /** Paint the seamless bouquet onto a square canvas of `pixels` device pixels. */
-function paintBouquet(canvas, pixels, palette = FLORAL) {
+function paintBouquet(canvas, pixels, palette = FLORAL, seed = 1857) { // seed: portfolio addition, for the JayGUI page
   canvas.width = canvas.height = pixels;
   const p = canvas.getContext('2d');
   p.fillStyle = palette.ground;
   p.fillRect(0, 0, pixels, pixels);
   p.scale(pixels / UNITS, pixels / UNITS);
 
-  const rand = mulberry32(1857);
+  const rand = mulberry32(seed);
   const uniform = (a, b) => a + rand() * (b - a);
   const normal = (sigma) => {
     let u = rand();
@@ -341,5 +341,5 @@ function parkPainters(id) {
     frost: (canvas, pixels) => paintFrost(canvas, pixels, palette),
   };
 }
-window.JayGUI = { startFlowers, parkPainters, FLORAL };
+window.JayGUI = { startFlowers, parkPainters, paintBouquet, paintFrost, FLORAL, PALETTES };
 })();

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" class="doc">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JayGUI — the design language · dmoore-ui</title>
+  <meta name="description" content="JayGUI, the look Dj's programs share: seeded flowers, frosted glass, calm movement, and colour that never works alone." />
+  <meta name="theme-color" content="#B9D6EE" />
+  <script>
+    (function () { var t = 'graffiti'; try { t = localStorage.getItem('dmooreui.theme') || t; } catch (e) {} if (t !== 'floral') document.documentElement.dataset.theme = t; })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="flowers" id="flowers" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="hud hud-top">
+    <a class="glass hud-brand" href="index.html"><span class="orb" aria-hidden="true"></span>dmoore-ui</a>
+    <nav class="glass hud-tools" aria-label="Site">
+      <a class="hud-link" href="index.html">Deck</a>
+      <a class="hud-link" href="jaygui.html" aria-current="page">JayGUI</a>
+      <a class="hud-link" href="about.html">About this deck</a>
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-pick="graffiti" aria-pressed="true">Graffiti Bridge</button>
+        <button type="button" data-theme-pick="floral" aria-pressed="false">Floral</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="doc-main">
+
+    <section class="panel doc-hero">
+      <p class="kicker"><span class="num">JG</span> Design language</p>
+      <h1>JayGUI</h1>
+      <p class="lede">
+        A design language is a set of rules for how things look and move, so different programs feel like they belong
+        to the same family. JayGUI is mine. This page explains each rule in plain words and shows it working.
+      </p>
+      <ul class="doc-toc" aria-label="On this page">
+        <li><a href="#story">Where it came from</a></li>
+        <li><a href="#flowers">The flowers</a></li>
+        <li><a href="#glass">Frosted glass</a></li>
+        <li><a href="#colour">Colour</a></li>
+        <li><a href="#words">Words</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#motion">Movement</a></li>
+        <li><a href="#everyone">For everyone</a></li>
+      </ul>
+    </section>
+
+    <section class="panel" id="story">
+      <h2>Where it came from</h2>
+      <ol class="timeline">
+        <li><strong>This website.</strong> The flower background was first drawn here, for an earlier version of this portfolio.</li>
+        <li><strong>JayGUI.</strong> The same flowers, glass and colours were rebuilt for desktop programs, in C++ with Qt.</li>
+        <li><strong>Librariusjm.</strong> They came back to the web, copied line for line, so the bouquet is identical.</li>
+        <li><strong>This deck.</strong> The same code again, now with a second theme, Graffiti Bridge, as the default.</li>
+      </ol>
+      <div class="state"><p><span class="badge badge-live">In use</span> In Librariusjm and on this website.</p></div>
+    </section>
+
+    <section class="panel" id="flowers">
+      <h2>The flowers</h2>
+      <p>
+        Nobody painted these flowers by hand. A small program draws them, using a list of "random" numbers.
+        The trick is that the list always starts from the same number, <strong>1857</strong>, so the "random"
+        choices come out the same every time, on every computer, in every program.
+      </p>
+      <div class="row">
+        <figure class="figure">
+          <canvas class="tile-canvas" id="tile" width="360" height="360" aria-label="One tile of the flower field"></canvas>
+          <figcaption id="tileCaption">Seed 1857: the real bouquet.</figcaption>
+        </figure>
+        <div>
+          <p>Try it. Draw it again and you'll get exactly the same flowers. Change the starting number and you get a completely different bouquet.</p>
+          <div class="parts">
+            <button type="button" class="pill" id="redraw">Draw it again</button>
+            <button type="button" class="pill" id="reseed">Try another number</button>
+            <button type="button" class="pill primary" id="reset">Back to 1857</button>
+          </div>
+          <p class="caption">The picture is a single square tile. It's drawn so its edges match, so tiles can be laid side by side with no visible seam, and the field behind this page slides slowly across them.</p>
+        </div>
+      </div>
+      <details class="eng">
+        <summary>For engineers</summary>
+        <p>mulberry32 seeded with 1857, consumed in a fixed order: 9 winding stems as cubic Béziers, 70 foliage clumps, 95 blooms and 90 buds, each a soft radial-gradient blob drawn with copies one tile away so the 240-unit tile wraps. The JavaScript version was checked against the C++ generator's output.</p>
+      </details>
+    </section>
+
+    <section class="panel" id="glass">
+      <h2>Frosted glass</h2>
+      <p>
+        Panels look like frosted glass with the flowers blurred behind them. Blurring a picture over and over, 60 times a second,
+        is hard work for a computer. So JayGUI blurs the flowers <strong>once</strong>, keeps that blurry copy, and slides it along
+        with the flowers. The computer only has to move a finished picture, which is easy.
+      </p>
+      <div class="row">
+        <figure class="figure">
+          <div class="glass-sample"><canvas id="sharp" aria-label="The flowers, sharp"></canvas></div>
+          <figcaption>The flowers, as drawn.</figcaption>
+        </figure>
+        <figure class="figure">
+          <div class="glass-sample"><canvas id="frosted" aria-label="The same flowers, blurred once"></canvas><div class="milk">Glass</div></div>
+          <figcaption>The copy blurred once, with a layer of milky white so words stay readable.</figcaption>
+        </figure>
+      </div>
+      <h3>One rule that came from a mistake</h3>
+      <p>
+        Frosted glass should only go on things that hold still. The first version of the deck put it on a long page you scrolled,
+        and it stuttered, because the blurry copy had to chase every scroll. Long pages like this one use plain milky panels instead,
+        and the deck keeps its glass still.
+      </p>
+      <details class="eng">
+        <summary>For engineers</summary>
+        <p>No live <code>backdrop-filter</code>. Each <code>.glass</code> panel gets a <code>.frost</code> layer one 960 px tile larger than itself, holding the pre-blurred tile, offset by <code>translate3d</code> to stay aligned with the fixed field. The field moves in whole device pixels only, about three steps a second at 2.2 px/s, so large layers aren't resampled 24 times a second.</p>
+      </details>
+    </section>
+
+    <section class="panel" id="colour">
+      <h2>Colour</h2>
+      <p>Each theme has a handful of named colours, and everything uses those names. Change the theme and every page changes with it.</p>
+      <table class="token-table">
+        <thead><tr><th>Name</th><th>Used for</th><th>Graffiti Bridge</th><th>Floral</th></tr></thead>
+        <tbody>
+          <tr><td>Ground</td><td>Behind everything</td><td><span class="chip-swatch" style="background:#B9D6EE"></span><code>#B9D6EE</code></td><td><span class="chip-swatch" style="background:#F6F3F1"></span><code>#F6F3F1</code></td></tr>
+          <tr><td>Ink</td><td>Main words</td><td><span class="chip-swatch" style="background:#1E1A2A"></span><code>#1E1A2A</code></td><td><span class="chip-swatch" style="background:#172B4D"></span><code>#172B4D</code></td></tr>
+          <tr><td>Muted</td><td>Smaller, quieter words</td><td><span class="chip-swatch" style="background:#4A4560"></span><code>#4A4560</code></td><td><span class="chip-swatch" style="background:#3B4A63"></span><code>#3B4A63</code></td></tr>
+          <tr><td>Accent</td><td>Buttons and highlights</td><td><span class="chip-swatch" style="background:#A8482A"></span><code>#A8482A</code></td><td><span class="chip-swatch" style="background:#B5495C"></span><code>#B5495C</code></td></tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Easy to read:</strong> main words are at least 13 times darker than their background, and white on the accent
+        colour is over 5 times. The usual minimum for comfortable reading is 4.5.
+      </p>
+      <p class="caption">Graffiti Bridge takes its colours from an album cover: the sky, the leaves and a brick wall. Floral takes them from the bouquet: a rose, with a plum-grey shadow.</p>
+      <details class="eng">
+        <summary>For engineers</summary>
+        <p>Tokens are CSS custom properties (<code>--bg</code>, <code>--text</code>, <code>--muted</code>, <code>--accent</code>, <code>--glass</code>, <code>--edge</code>, <code>--shadow</code>), switched by <code>data-theme</code> on the root element. WCAG contrast: ink on milk 16.6:1 (Graffiti) and 13.8:1 (Floral); white on accent 5.8:1 and 5.2:1; muted on milk 8.9:1 and 8.8:1.</p>
+      </details>
+    </section>
+
+    <section class="panel" id="words">
+      <h2>Words</h2>
+      <p>JayGUI uses the font your computer already has, so nothing extra downloads and text appears immediately. Big titles are heavy and tightly spaced; reading text is plain and roomy.</p>
+      <div class="specimen figure" aria-label="Type sizes">
+        <span class="s1">Title</span>
+        <span class="s2">Section heading</span>
+        <span class="s3">Reading text is set at a comfortable size, with plenty of space between lines.</span>
+        <span class="s4">code and numbers use a monospaced font</span>
+      </div>
+      <p class="caption">One rule for writing too: plain words, short sentences, and real numbers. If something isn't finished, say so.</p>
+    </section>
+
+    <section class="panel" id="parts">
+      <h2>Parts</h2>
+      <p>The same few building blocks appear everywhere. Every one is round-cornered, and every state is shown by more than colour alone.</p>
+      <div class="parts figure">
+        <button type="button" class="pill">Button</button>
+        <button type="button" class="pill primary">Main button</button>
+        <div class="seg" role="group" aria-label="Example choice"><button type="button" aria-pressed="true">On</button><button type="button" aria-pressed="false">Off</button></div>
+        <span class="badge badge-live">Released</span>
+        <span class="badge badge-build">In progress</span>
+        <span class="badge badge-wait">Not yet</span>
+        <span class="kind k-class">class</span>
+        <span class="kind k-function">function</span>
+      </div>
+      <p class="caption">"Not yet" is dashed as well as grey, and the chosen option in a switch is filled and bold, so neither relies on colour.</p>
+    </section>
+
+    <section class="panel" id="motion">
+      <h2>Movement</h2>
+      <p>
+        Things move like a door with a soft-close hinge: quick at first, then slowing gently into place. They never bounce past
+        where they're going. Bouncing looks playful, but it makes your eyes chase the thing twice.
+      </p>
+      <div class="figure" style="display:flex;flex-direction:column;gap:10px">
+        <div class="track damped" id="trackA"><span class="ball"></span><span class="label">JayGUI: settles</span></div>
+        <div class="track bouncy" id="trackB"><span class="ball"></span><span class="label">Not JayGUI: bounces</span></div>
+        <div><button type="button" class="pill" id="playMotion">▶ Play</button></div>
+      </div>
+      <p>If your computer is set to <strong>reduce motion</strong>, the flowers stop and nothing slides.</p>
+      <details class="eng">
+        <summary>For engineers</summary>
+        <p>Critically damped easing, <code>cubic-bezier(0.25, 1, 0.5, 1)</code>, at 180 ms for small controls and about 460 ms for slide content. Only <code>transform</code> and <code>opacity</code> are animated, so the compositor does the work. Everything respects <code>prefers-reduced-motion</code>.</p>
+      </details>
+    </section>
+
+    <section class="panel" id="everyone">
+      <h2>For everyone</h2>
+      <div class="do-dont">
+        <div>
+          <h3>Do</h3>
+          <ul>
+            <li>Give every colour a word or a shape too.</li>
+            <li>Keep words at least 4.5 times darker than their background.</li>
+            <li>Make everything work with a keyboard.</li>
+            <li>Hold still when someone asks for less motion.</li>
+            <li>In high-contrast mode, drop the pictures and use the system's colours.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Don't</h3>
+          <ul>
+            <li>Use red and green as the only difference.</li>
+            <li>Put frosted glass on something that scrolls.</li>
+            <li>Bounce, flash or spin.</li>
+            <li>Hide an unfinished feature behind nice visuals.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <p class="doc-foot"><a href="index.html">← Back to the deck</a> · <a href="about.html">How this deck is made</a></p>
+  </main>
+
+  <script src="js/jaygui.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/jaygui-page.js"></script>
+</body>
+</html>
