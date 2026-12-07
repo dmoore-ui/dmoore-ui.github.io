@@ -1,566 +1,460 @@
-/*
-  ============================================================
-  PORTFOLIO STYLESHEET — flowers, a purple center, under glass
-  ============================================================
-  This file controls how your page LOOKS (colors, fonts, spacing).
-  index.html controls what your page SAYS (the content).
+/* dmoore-ui: a demo deck in JayGUI. Floral by default (the seeded bouquet under milky glass);
+   Graffiti Bridge as the second theme. Tokens are Librariusjm's (ui/styles.css), so the
+   portfolio wears the same design language as the apps it shows. */
 
-  The layout is like a framed record sleeve:
-    - OUTSIDE: a border of white and grey flowers, drifting slowly
-      (JayGUI's moving backdrop, with flowers instead of a park).
-    - CENTER:  one deep purple panel with soft smoke moving in it.
-      This is the only place purple really appears.
-    - ON TOP:  a faint sheet of glass over everything.
-  The elements (nav, sections, cards, tags) are grey and white glass,
-  and motion uses JayGUI's no-bounce spring.
-
-  Want to change your colors? Edit the values under ":root" below.
-  ============================================================
-*/
-
-/* -------- COLOR & FONT SETTINGS (edit these first!) -------- */
 :root {
-  /* Outside: the flower border. Bloom colours are taken from the album's
-     flower frame (roses, pinks, peach, butter, lilac, white on green),
-     softened a little so they sit with the purple. script.js reads these. */
-  --color-bg:        #f6f3f1;                  /* the warm white the flowers sit on */
-  --bloom-rose:      #c9566a;
-  --bloom-pink:      #eaa5b6;
-  --bloom-peach:     #f2c3a2;
-  --bloom-butter:    #efd98f;
-  --bloom-lilac:     #b9a2dc;
-  --bloom-white:     #ffffff;
-  --leaf:            #a3b894;
-  --leaf-deep:       #6f8a68;
-  --stem:            #8ea383;
+  --bg: #F6F3F1;
+  --glass: rgba(255, 252, 250, 0.34);
+  --glass-strong: rgba(255, 252, 250, 0.52);
+  --blur: 10px;
+  --edge: rgba(255, 255, 255, 0.75);
+  --edge-low: rgba(70, 50, 80, 0.14);
+  --shadow: 0 18px 40px rgba(70, 50, 80, 0.18);   /* the plum-grey shadow */
+  --text: #172B4D;
+  --muted: #3B4A63;
+  --accent: #B5495C;                               /* the bouquet's rose, deep enough for white text */
+  --accent-deep: #9C3A4C;
+  --on-accent: #fff;
+  --hl: rgba(181, 73, 92, 0.12);
+  --screen: #1D1626;                               /* the dark inset of a demo screen */
+  --screen-ink: #F3B7C3;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.25, 1, 0.5, 1);          /* JayGUI's critically damped motion */
 
-  /* Center: the purple cover. It's tinted glass over the same flowers,
-     so the colours are see-through: thinnest at the edges, deepest in the middle. */
-  /* The scene's light, after the album's middle frame: an indigo night,
-     a violet stage light, bright lavender smoke and a cool blue haze. */
-  --night-top:       rgba(20, 17, 52, 0.93);   /* deep indigo sky, at the top    */
-  --night-mid:       rgba(58, 30, 102, 0.84);  /* violet, where the light falls  */
-  --night-floor:     rgba(12, 7, 20, 0.95);    /* near-black floor               */
-  --cover-mid:       rgba(46, 26, 88, 0.80);   /* the panel's own tint           */
-  --cover-edge:      rgba(56, 34, 110, 0.55);  /* thinner near the edges         */
-  --stage-light:     rgba(160, 84, 220, 0.50); /* violet light from above right  */
-  --smoke-bright:    rgba(236, 228, 255, 0.42);/* the lit billow of smoke        */
-  --smoke-soft:      rgba(184, 166, 240, 0.28);/* smoke further from the light   */
-  --haze:            rgba(72, 84, 176, 0.32);  /* cool blue haze                 */
-  --shade:           rgba(6, 3, 14, 0.55);     /* deep shadow at the sides       */
-  --smoke:           rgba(206, 196, 250, 0.16);/* smoke drifting in the scene    */
+  --k-module-bg: #E7E1F4; --k-module: #4B3A78;
+  --k-class-bg: #F8DDE3; --k-class: #8A2638;
+  --k-function-bg: #DCEBDD; --k-function: #2E5B35;
+  --k-value-bg: #F3E3C8; --k-value: #5E3F0C;
 
-  /* Text, on the purple */
-  --color-text:      #f6f3fa;                  /* main text color         */
-  --color-muted:     #d2c8df;                  /* softer/secondary text   */
-  --color-accent:    #ffffff;                  /* links & highlights      */
-  --color-accent-hi: #e9ddff;                  /* links on hover          */
-  --color-on-accent: #24182f;                  /* text on the white button */
-
-  /* Grey & white glass: panels are clear, cards are foggier */
-  --glass-top:       rgba(255, 255, 255, 0.10);
-  --glass-bottom:    rgba(255, 255, 255, 0.04);
-  --glass-edge:      rgba(255, 255, 255, 0.22);
-  --glass-shine:     rgba(255, 255, 255, 0.35);
-  --card-top:        rgba(236, 234, 240, 0.17);
-  --card-bottom:     rgba(200, 196, 208, 0.11);
-  --card-hover:      rgba(245, 243, 248, 0.25);
-  --card-edge:       rgba(255, 255, 255, 0.26);
-  --shadow:          rgba(8, 2, 16, 0.55);
-  --blur:            16px;
-
-  --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --max-width: 960px;          /* how wide the content gets */
-  --frame:     40px;           /* how much flower border shows around the cover */
-  --radius:    14px;
-
-  /*
-    The spring. JayGUI steps a critically damped spring (stiffness 18) every
-    frame. CSS can't run physics, but linear() can trace the exact curve it
-    follows: x(t) = 1 - (1 + 18t)·e^(-18t), sampled over 0.4 seconds.
-  */
-  --spring: linear(0, 0.0369, 0.1219, 0.2275, 0.3374, 0.4422, 0.5372, 0.6204,
-                   0.6916, 0.7513, 0.8009, 0.8414, 0.8743, 0.9008, 0.922, 0.9389,
-                   0.9523, 0.9628, 0.9711, 0.9776, 0.9826, 0.9866, 0.9897, 0.992, 1);
-  --spring-time: 0.4s;
+  --ok: #2E7D4F; --warn: #A15C07; --bad: #B3261E;
+  color-scheme: light;
 }
 
-/* -------- BASE RESETS (leave these alone to start) -------- */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* Graffiti Bridge (JayGUI day palette in the album cover's colours), as in Librariusjm. */
+:root[data-theme="graffiti"] {
+  --bg: #B9D6EE;
+  --glass: rgba(255, 255, 255, 0.165); --glass-strong: rgba(255, 255, 255, 0.306);
+  --edge: rgba(255, 255, 255, 0.59); --edge-low: rgba(30, 26, 42, 0.16);
+  --shadow: 0 18px 40px rgba(40, 60, 90, 0.2);
+  --text: #1E1A2A; --muted: #4A4560; --accent: #A8482A; --accent-deep: #923C22;
+  --hl: rgba(168, 72, 42, 0.14);
+  --screen: #14223A; --screen-ink: #F2C94C;
+  --k-module-bg: #E4DCF2; --k-module: #4A2F78;
+  --k-class-bg: #F6DDD3; --k-class: #8A3418;
+  --k-function-bg: #DCEBD2; --k-function: #2C5A22;
+  --k-value-bg: #F8E5C8; --k-value: #6E3F05;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* ===================== Ground ===================== */
 
+* { box-sizing: border-box; }
+/* The deck never scrolls: slides sit still and crossfade, so the glass never has to chase a scroll. */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html { background: var(--bg); }
 body {
-  font-family: var(--font-main);
-  color: var(--color-text);
-  background-color: var(--color-bg);
-  line-height: 1.6;
-  min-height: 100vh;
-  padding: var(--frame) 0;
+  margin: 0;
+  color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+::selection { background: rgba(181, 73, 92, 0.25); }
+a { color: inherit; }
+code { font-family: var(--mono); font-size: 0.9em; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-a {
-  color: var(--color-accent);
-  text-decoration: none;
-  transition: color 0.2s;
+
+/* The flower field: one tile larger than the window, slid by jaygui.js. */
+.flowers {
+  position: fixed; top: 0; left: 0; z-index: -2;
+  width: calc(100% + 960px); height: calc(100% + 960px);
+  background: var(--bg) repeat; opacity: 0; transition: opacity 0.6s ease;
+  will-change: transform; pointer-events: none;
 }
-
-a:hover {
-  color: var(--color-accent-hi);
+.flowers.ready { opacity: 1; }
+.vignette {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(70, 50, 80, 0.10));
 }
-
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* -------- THE FLOWER BORDER (drifting backdrop) -------- */
-/*
-  .backdrop sits behind the whole page and never scrolls.
-  .park holds the flower tile (painted by script.js). It is one tile
-  bigger than the screen, and slides one tile's width before looping,
-  so the loop is seamless.
-  The drift is a little diagonal, like JayGUI's: 2.2 px/s across, 1 px/s down.
-  960px ÷ 2.2 px/s ≈ 436s across; 960px ÷ 1 px/s = 960s down.
-*/
-.backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-  /* Fallback if the flowers can't be painted: soft grey pools on white. */
+:root[data-theme="graffiti"] .vignette {
   background:
-    radial-gradient(30vmax 30vmax at 10% 20%, #e2e2e6, transparent 70%),
-    radial-gradient(30vmax 30vmax at 85% 75%, #dcdce1, transparent 70%),
-    var(--color-bg);
+    radial-gradient(ellipse 70% 80% at 15% -10%, rgba(255, 255, 255, 0.59), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 85% 10%, rgba(255, 255, 255, 0.27), transparent 70%),
+    radial-gradient(ellipse 90% 60% at 50% 125%, rgba(168, 72, 42, 0.07), transparent 70%),
+    linear-gradient(180deg, rgba(185, 214, 238, 0), rgba(176, 205, 230, 0.6));
 }
 
-.park {
-  position: absolute;
-  top: -960px;
-  left: -960px;
-  width: calc(100% + 1920px);
-  height: calc(100% + 1920px);
-  background-image: var(--park-tile, none);
-  background-size: 960px 960px;
-  /* Two separate properties so across and down can move at different speeds. */
-  animation:
-    drift-across 436s linear infinite,
-    drift-down   960s linear infinite;
-}
+/* ===================== Glass ===================== */
 
-@keyframes drift-across {
-  from { translate: 0 0; }
-  to   { translate: 960px 0; }
-}
-
-@keyframes drift-down {
-  from { transform: translateY(0); }
-  to   { transform: translateY(960px); }
-}
-
-/* JayGUI pauses the drift when its window isn't active. script.js adds this class when the tab is hidden. */
-.is-hidden .park,
-.is-hidden .cover::before {
-  animation-play-state: paused;
-}
-
-/*
-  The blanket, as in JayGUI: a veil over the flowers so they read as soft
-  colour rather than a picture. A faint purple haze in the middle ties the
-  flowers to the cover, so the two feel like one surface.
-*/
-.backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 60% 70% at center, rgba(123, 69, 176, 0.16), transparent 75%),
-    radial-gradient(ellipse at center, transparent 55%, rgba(70, 50, 80, 0.10)),
-    rgba(255, 252, 250, 0.30);
-}
-
-/* -------- THE SHEET OF GLASS -------- */
-/* Laid over the whole page: two faint diagonal reflections. It never blocks clicks. */
-.glass-sheet {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  background:
-    linear-gradient(115deg,
-      transparent 0%, transparent 18%,
-      rgba(255, 255, 255, 0.10) 24%, rgba(255, 255, 255, 0.02) 32%,
-      transparent 38%, transparent 64%,
-      rgba(255, 255, 255, 0.06) 70%, transparent 76%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), inset 0 0 60px rgba(0, 0, 0, 0.06);
-}
-
-/* -------- THE COVER (purple center) -------- */
-/*
-  The cover is one tall purple panel framed by the flowers. It scrolls
-  with the page. It's made of the same glass as everything else, just
-  tinted purple: the drifting flowers show through it, blurred, and most
-  of all near its edges, so it melts into the border instead of sitting on it.
-  Its ::before layer is smoke, drifting slowly.
-*/
-.cover {
-  position: relative;
-  isolation: isolate;          /* keeps the smoke layer inside the cover */
-  overflow: hidden;            /* older browsers */
-  overflow: clip;              /* clips the smoke without making the cover its own
-                                  scroll box, so the nav still sticks and the
-                                  About/Projects links scroll the page */
-  width: min(calc(var(--max-width) + 80px), calc(100% - 2 * var(--frame)));
-  margin: 0 auto;
-  padding: 1.25rem 2.5rem 0.5rem;
-  border-radius: calc(var(--radius) + 10px);
-  /*
-    The scene. The first six layers are "fixed": they stay put on the
-    screen while the content scrolls over them, so the panel is a window
-    onto one night scene, lit like the album's middle frame. The last layer
-    scrolls with the panel and keeps its edges thin, so the flowers show through.
-  */
-  background:
-    radial-gradient(26vw 20vh at 36% 66%, var(--smoke-bright), transparent 72%),
-    radial-gradient(34vw 26vh at 64% 74%, var(--smoke-soft), transparent 70%),
-    radial-gradient(40vw 40vh at 82% 12%, var(--stage-light), transparent 70%),
-    radial-gradient(70vw 45vh at 50% 52%, var(--haze), transparent 72%),
-    radial-gradient(22vw 70vh at 4% 45%, var(--shade), transparent 75%),
-    linear-gradient(to bottom, var(--night-top) 0%, var(--night-mid) 52%, var(--night-floor) 100%),
-    radial-gradient(120% 90% at 50% 45%, var(--cover-mid) 40%, var(--cover-edge) 100%);
-  background-attachment: fixed, fixed, fixed, fixed, fixed, fixed, scroll;
-  border: 1px solid var(--glass-edge);
-  -webkit-backdrop-filter: blur(28px) saturate(1.3);
-  backdrop-filter: blur(28px) saturate(1.3);
-  box-shadow:
-    inset 0 1px 0 var(--glass-shine),           /* the same top shine as every glass pane */
-    inset 0 -80px 120px -60px rgba(140, 70, 200, 0.35), /* violet light on the floor */
-    0 0 90px -10px rgba(110, 70, 190, 0.45),    /* purple light spilling onto the flowers */
-    0 24px 60px -24px rgba(40, 20, 50, 0.45);
-}
-
-/* Smoke: soft lavender and blue clouds that slowly roll back and forth over the scene. */
-.cover::before {
-  content: "";
-  position: absolute;
-  inset: -20%;
-  z-index: -1;
-  background:
-    radial-gradient(35% 25% at 20% 30%, var(--smoke), transparent 70%),
-    radial-gradient(30% 20% at 75% 22%, var(--haze), transparent 70%),
-    radial-gradient(40% 25% at 60% 60%, var(--smoke), transparent 70%),
-    radial-gradient(35% 22% at 25% 80%, var(--smoke), transparent 70%),
-    radial-gradient(30% 18% at 85% 88%, var(--haze), transparent 70%);
-  filter: blur(30px);
-  animation: smoke 70s ease-in-out infinite alternate;
-}
-
-/*
-  Panels inside the scene keep the same grey-white glass, over a thin
-  layer of night, so white text stays readable where the smoke is brightest.
-*/
-.cover .glass {
-  background:
-    linear-gradient(to bottom, var(--glass-top), var(--glass-bottom)),
-    rgba(16, 10, 34, 0.30);
-}
-
-/*
-  Inside the cover, glass can only blur the scene, not the text scrolling
-  under it (the cover is glass itself). So the sticky nav gets a denser
-  night tint to hide what passes beneath it.
-*/
-.cover .navbar {
-  background:
-    linear-gradient(to bottom, var(--glass-top), var(--glass-bottom)),
-    rgba(22, 15, 46, 0.86);
-}
-
-@keyframes smoke {
-  from { transform: translate(-4%, 2%) scale(1); }
-  to   { transform: translate(4%, -3%) scale(1.08); }
-}
-
-/* -------- GLASS (shared by the nav and sections) -------- */
-/* Clear, lightly frosted grey-white glass with a bright top edge, like JayGUI's columns. */
 .glass {
-  background: linear-gradient(to bottom, var(--glass-top), var(--glass-bottom));
-  border: 1px solid var(--glass-edge);
-  box-shadow:
-    inset 0 1px 0 var(--glass-shine),   /* the shine along the top edge */
-    0 12px 32px -12px var(--shadow);
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.1);
-  backdrop-filter: blur(var(--blur)) saturate(1.1);
+  background: linear-gradient(180deg, var(--glass-strong), var(--glass) 40%);
+  backdrop-filter: blur(var(--blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
+  border: 1px solid var(--edge-low);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--edge), inset 0 -1px 0 var(--edge-low);
 }
-
-/* -------- NAVIGATION BAR -------- */
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius);
-  position: sticky;      /* stays at top when you scroll */
-  top: calc(var(--frame) + 0.75rem);
-  z-index: 10;
+/* Once the frost is painted, each panel carries its own pre-blurred copy of the field
+   and nothing is blurred live. Milk on top so text reads over any bloom. */
+.frost { display: none; }
+:root.frost-ready .glass {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: none; backdrop-filter: none; -webkit-backdrop-filter: none;
 }
-
-.nav-logo {
-  font-weight: 700;
-  font-size: 1.2rem;
-  color: var(--color-text);
-  letter-spacing: 0.02em;
+:root.frost-ready .frost {
+  display: block; position: absolute; top: 0; left: 0; z-index: -2;
+  width: calc(100% + 960px); height: calc(100% + 960px);
+  background-repeat: repeat; will-change: transform; pointer-events: none;
 }
-
-.nav-links a {
-  margin-left: 1.5rem;
-  color: var(--color-muted);
+:root.frost-ready .glass::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, var(--glass-strong), var(--glass) 40%);
 }
+:root[data-theme="graffiti"] .glass { border-color: var(--edge); }
 
-.nav-links a:hover {
-  color: var(--color-text);
+/* The stage carries big type, so it takes a little more milk than a panel. */
+:root.frost-ready .stage::before { background: linear-gradient(180deg, rgba(255, 252, 250, 0.72), rgba(255, 252, 250, 0.58) 45%); }
+:root[data-theme="graffiti"].frost-ready .stage::before { background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.46) 45%); }
+
+/* ===================== Controls ===================== */
+
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 18px; border-radius: 999px; cursor: pointer; text-decoration: none;
+  font-weight: 600; font-size: 15px; color: var(--text);
+  border: 1px solid var(--edge-low);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.6));
+  box-shadow: inset 0 1px 0 var(--edge), 0 2px 6px var(--edge-low);
+  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), background-color 180ms ease;
 }
+.pill:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 var(--edge), 0 6px 14px var(--edge-low); }
+.pill:active { transform: translateY(1px); }
+.pill.primary { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.pill.primary:hover { background: var(--accent-deep); }
+.pill.small { padding: 5px 12px; font-size: 13px; }
+.pill[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: transparent; }
 
-/* -------- HERO / INTRO SECTION -------- */
-.hero {
-  text-align: center;
-  padding: 6rem 1rem 4.5rem;
+/* A segmented control: the pressed one is filled AND bold, so it isn't told by colour alone. */
+.seg {
+  display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45); border: 1px solid var(--edge-low);
 }
-
-.hero h1 {
-  font-size: clamp(2.2rem, 6vw, 3.6rem);
-  line-height: 1.15;
-  margin-bottom: 0.75rem;
-  text-shadow: 0 2px 24px rgba(10, 4, 18, 0.5);
+.seg button {
+  border: 0; background: none; cursor: pointer; padding: 5px 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 500; color: var(--muted);
+  transition: background-color 180ms ease, color 180ms ease;
 }
+.seg button:hover { color: var(--text); background: var(--hl); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
 
-/* Your name glows softly, like light through the smoke. */
-.hero h1 span {
-  color: var(--color-accent-hi);
-  text-shadow: 0 0 18px rgba(214, 190, 255, 0.55), 0 0 2px rgba(255, 255, 255, 0.6);
-}
+/* ===================== HUD ===================== */
 
-.tagline {
-  font-size: 1.2rem;
-  color: var(--color-muted);
-  margin-bottom: 2rem;
-}
-
-/* -------- BUTTONS -------- */
-/* A white pane: the brightest thing in the purple. */
-.button {
-  display: inline-block;
-  background: linear-gradient(to bottom, #ffffff, #e4e2e8);
-  color: var(--color-on-accent);
-  padding: 0.75rem 1.6rem;
-  border-radius: 999px;
-  font-weight: 600;
-  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12), 0 10px 26px -10px rgba(0, 0, 0, 0.6);
-  transition: transform var(--spring-time) var(--spring), box-shadow var(--spring-time) var(--spring);
-}
-
-.button:hover {
-  color: var(--color-on-accent);
-  transform: translateY(-2px);
-  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12), 0 16px 32px -12px rgba(0, 0, 0, 0.65);
-}
-
-.button:active {
-  transform: translateY(0) scale(0.97);
-}
-
-/* -------- GENERAL SECTIONS -------- */
-/* Each section is a glass panel floating in the purple. */
-.section {
-  max-width: var(--max-width);
-  margin: 0 auto 2rem;
-  padding: 2.5rem 2rem;
-  border-radius: calc(var(--radius) + 4px);
-}
-
-.section h2 {
-  font-size: 1.8rem;
-  margin-bottom: 1rem;
-}
-
-.section h3 {
-  margin-top: 1.5rem;
-  margin-bottom: 0.5rem;
-}
-
-/* -------- SKILLS LIST -------- */
-.skills-list {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.skills-list li {
-  background: linear-gradient(to bottom, var(--card-top), var(--card-bottom));
-  border: 1px solid var(--card-edge);
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  font-size: 0.9rem;
-}
-
-/* -------- PROJECT CARDS -------- */
-.project-grid {
-  display: grid;
-  /* Auto-fits as many cards per row as will fit, min 260px wide */
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.25rem;
-  margin-top: 1.5rem;
-}
-
-/* Cards are the foggier panes. On hover they lift on the spring. */
-.project-card {
-  display: flex;
-  flex-direction: column;
-  background: linear-gradient(to bottom, var(--card-top), var(--card-bottom));
-  border: 1px solid var(--card-edge);
-  padding: 1.5rem;
-  border-radius: var(--radius);
-  box-shadow: inset 0 1px 0 var(--glass-shine), 0 6px 18px -10px var(--shadow);
-  transition:
-    transform  var(--spring-time) var(--spring),
-    box-shadow var(--spring-time) var(--spring);
-}
-
-.project-card:hover,
-.project-card:focus-within {
-  transform: translateY(-4px);
-  background: linear-gradient(to bottom, var(--card-hover), var(--card-top));
-  box-shadow: inset 0 1px 0 var(--glass-shine), 0 18px 34px -14px var(--shadow);
-}
-
-.project-card h3 {
-  margin-top: 0;
-}
-
-/* A small key above the title, like an issue key on a JayGUI card. */
-.project-key {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--color-muted);
-}
-
-.project-card p {
-  color: var(--color-muted);
-  font-size: 0.95rem;
-}
-
-.project-card strong {
-  color: var(--color-text);
-}
-
-.project-tags {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: 1rem;
-}
-
-.project-tags li {
-  font-size: 0.75rem;
-  padding: 0.15rem 0.6rem;
-  border-radius: 999px;
-  color: var(--color-text);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.project-link {
-  display: inline-block;
-  margin-top: auto;      /* pins the link to the bottom of the card */
-  padding-top: 1rem;
-  font-weight: 600;
-}
-
-.project-link::after {
-  content: "→";
-  display: inline-block;
-  margin-left: 0.35em;
-  transition: transform var(--spring-time) var(--spring);
-}
-
-.project-card:hover .project-link::after {
-  transform: translateX(4px);
-}
-
-/* -------- CONTACT LIST -------- */
-.contact-list {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  margin-top: 1rem;
-}
-
-/* -------- FOOTER -------- */
-.footer {
-  text-align: center;
-  padding: 1.5rem 1rem 2rem;
-  color: var(--color-muted);
-  font-size: 0.9rem;
-}
-
-/* -------- CONFETTI (the "Done" celebration) -------- */
-/* script.js drops these petals when you press "Tap in". */
-.confetti {
-  position: fixed;
-  width: var(--size);
-  height: var(--size);
-  background: var(--color);
-  border-radius: 50% 0;      /* a petal shape */
+.hud { position: fixed; z-index: 20; }
+.hud-top {
+  top: 14px; left: 16px; right: 16px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
   pointer-events: none;
-  z-index: 100;
+}
+.hud-top > * { pointer-events: auto; }
+.hud-brand {
+  cursor: pointer; font-size: 16px;
+  display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px;
+  border-radius: 999px; font-weight: 700; text-decoration: none; letter-spacing: -0.01em;
+}
+.orb {
+  width: 16px; height: 16px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--accent) 55%, #123 120%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+:root[data-theme="graffiti"] .orb { background: radial-gradient(circle at 35% 30%, #FFE3C4, #E9822B 55%, #7A3A10 120%); }
+.hud-tools { display: flex; align-items: center; gap: 8px; padding: 5px; border-radius: 999px; }
+.hud-tools .pill { padding: 6px 14px; font-size: 13px; }
+
+.hud-dots {
+  right: 18px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.hud-dots button {
+  padding: 0; cursor: pointer;
+  position: relative; display: block; width: 12px; height: 12px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7); border: 1.5px solid var(--muted);
+  transition: transform 180ms var(--ease), background-color 180ms ease;
+}
+.hud-dots button:hover { transform: scale(1.25); }
+.hud-dots button[aria-current="true"] { background: var(--accent); border-color: var(--accent); transform: scale(1.35); }
+.hud-dots button span {
+  position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+  white-space: nowrap; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: rgba(255, 252, 250, 0.95); box-shadow: var(--shadow);
+  opacity: 0; pointer-events: none; transition: opacity 150ms ease;
+}
+.hud-dots button:hover span, .hud-dots button:focus-visible span { opacity: 1; }
+
+.hud-bottom {
+  left: 16px; right: 16px; bottom: 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  pointer-events: none;
+}
+.hud-count {
+  display: inline-flex; gap: 10px; align-items: center; padding: 4px 6px; border-radius: 999px;
+  font-size: 13px; font-variant-numeric: tabular-nums; pointer-events: auto;
+}
+.hud-arrow {
+  border: 0; cursor: pointer; width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6); font-weight: 700;
+}
+.hud-arrow:hover { background: var(--accent); color: var(--on-accent); }
+.hud-count #count { font-weight: 700; }
+.hud-title { color: var(--muted); }
+.hud-keys {
+  font-size: 12px; color: var(--muted); padding: 4px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.progress {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 3px; background: transparent;
+}
+.progress span {
+  display: block; height: 100%; width: 0; background: var(--accent);
+  transition: width 400ms var(--ease);
 }
 
-/* -------- REDUCE MOTION -------- */
-/* Like JayGUI's View > Reduce motion: no drift, no smoke, no springs, no confetti. */
+/* ===================== Slides ===================== */
+
+#deck.stage {
+  position: fixed; inset: 76px 64px 66px 24px; margin: auto;
+  width: min(1180px, calc(100vw - 88px));
+  height: min(720px, calc(100vh - 142px)); height: min(720px, calc(100svh - 142px));
+  border-radius: 28px;
+}
+.slide {
+  position: absolute; inset: 0;
+  opacity: 0; visibility: hidden;
+  transition: opacity 260ms ease, visibility 0s linear 260ms;
+}
+.slide.on { opacity: 1; visibility: visible; transition: opacity 340ms ease 80ms, visibility 0s; }
+
+.card-in {
+  position: absolute; inset: 0;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  padding: clamp(24px, 4vw, 56px);
+  display: flex; flex-direction: column; justify-content: safe center; gap: 26px;
+}
+.card-in.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 56px); align-items: center; align-content: safe center; }
+.card-in.hero { align-items: flex-start; gap: 20px; }
+
+.kicker {
+  margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.kicker .num {
+  display: inline-block; margin-right: 10px; padding: 1px 9px; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent); letter-spacing: 0.02em;
+}
+h1, h2 { margin: 0; font-weight: 750; letter-spacing: -0.035em; line-height: 0.98; }
+h1 { font-size: clamp(64px, 10vw, 150px); padding-bottom: 0.08em; }
+h2 { font-size: clamp(40px, 5.4vw, 80px); }
+h2.big { font-size: clamp(48px, 8vw, 120px); }
+h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.01em; }
+.lede { margin: 0; font-size: clamp(16px, 1.35vw, 20px); max-width: 60ch; }
+.copy { display: flex; flex-direction: column; gap: 16px; }
+
+/* Where a project stands: a badge in words, then a plain sentence. */
+.state { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.55); border: 1px solid var(--edge-low); }
+.state p { margin: 0; font-size: 14px; line-height: 1.45; }
+.badge {
+  display: inline-block; margin-right: 6px; padding: 1px 9px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; vertical-align: 1px; border: 1px solid transparent;
+}
+.badge-live { background: #DCEFE2; color: #1F5E37; border-color: rgba(31, 94, 55, 0.25); }
+.badge-build { background: #FBE7C6; color: #7A4300; border-color: rgba(122, 67, 0, 0.25); }
+.badge-wait { background: transparent; color: var(--muted); border: 1px dashed var(--muted); }
+.card-head { display: flex; flex-direction: column; gap: 14px; }
+.card-head h2 { font-size: clamp(36px, 4.4vw, 64px); }
+
+.points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.points li { position: relative; padding-left: 20px; }
+.points li::before {
+  content: ""; position: absolute; left: 2px; top: 0.6em; width: 8px; height: 8px; border-radius: 2px;
+  background: var(--accent); transform: rotate(45deg);
+}
+
+.stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.stack li {
+  padding: 4px 12px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  background: rgba(255, 255, 255, 0.6); border: 1px solid var(--edge-low);
+}
+
+.stats { display: flex; flex-wrap: wrap; gap: 12px; }
+.stats > div {
+  flex: 1 1 120px; padding: 12px 14px; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.55); border: 1px solid var(--edge-low);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.stat-n { font-size: 28px; font-weight: 750; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat-n small { font-size: 15px; font-weight: 600; margin-left: 2px; color: var(--muted); }
+.stat-l { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.fine { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* Method tiles */
+.method { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.tile {
+  padding: 20px 18px; border-radius: 20px;
+  background: rgba(255, 255, 255, 0.55); border: 1px solid var(--edge-low);
+  box-shadow: inset 0 1px 0 var(--edge);
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), background-color 220ms ease;
+}
+.tile:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.8); box-shadow: inset 0 1px 0 var(--edge), 0 12px 28px var(--edge-low); }
+.tile p { margin: 0; font-size: 14.5px; color: var(--muted); }
+.tile-n {
+  display: inline-grid; place-items: center; width: 30px; height: 30px; margin-bottom: 12px; border-radius: 50%;
+  border: 1.5px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 13px; font-family: Georgia, serif; font-style: italic;
+}
+
+/* ===================== Demos ===================== */
+
+.demo {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 18px; border-radius: 22px;
+  background: rgba(255, 255, 255, 0.5); border: 1px solid var(--edge-low);
+  box-shadow: inset 0 1px 0 var(--edge), 0 10px 30px var(--edge-low);
+}
+.demo-label {
+  align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); padding: 2px 10px; border-radius: 999px; background: var(--hl);
+}
+.demo-note { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* JayGUI */
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.swatch { border-radius: 14px; overflow: hidden; border: 1px solid var(--edge-low); background: #fff; font-size: 11.5px; }
+.swatch i { display: block; height: 46px; }
+.swatch span { display: block; padding: 6px 8px; line-height: 1.3; }
+.swatch b { display: block; font-family: var(--mono); font-weight: 600; font-size: 10.5px; color: var(--muted); }
+.theme-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.theme-card {
+  text-align: left; cursor: pointer; padding: 10px; border-radius: 16px;
+  display: flex; flex-direction: column; gap: 2px;
+  background: rgba(255, 255, 255, 0.7); border: 1.5px solid var(--edge-low);
+  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), border-color 180ms ease;
+}
+.theme-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px var(--edge-low); }
+.theme-card[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--hl); }
+.theme-card[aria-pressed="true"] strong::after { content: " · on"; color: var(--accent); }
+.theme-card span:not(.tc-paint) { font-size: 12px; color: var(--muted); }
+.tc-paint { display: block; height: 54px; border-radius: 10px; margin-bottom: 6px; }
+.tc-floral { background: radial-gradient(circle at 25% 40%, #EAA5B6 0 10%, transparent 11%), radial-gradient(circle at 70% 60%, #C9566A 0 8%, transparent 9%), radial-gradient(circle at 50% 25%, #EFD98F 0 6%, transparent 7%), radial-gradient(circle at 85% 25%, #B9A2DC 0 7%, transparent 8%), linear-gradient(135deg, #F6F3F1, #E9EFE2); }
+.tc-graffiti { background: radial-gradient(circle at 25% 40%, #B8552E 0 10%, transparent 11%), radial-gradient(circle at 70% 60%, #E8863A 0 8%, transparent 9%), radial-gradient(circle at 50% 25%, #F2C94C 0 6%, transparent 7%), radial-gradient(circle at 85% 25%, #4F8FCB 0 7%, transparent 8%), linear-gradient(135deg, #B9D6EE, #A9CF86); }
+.meter { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.meter > div { padding: 10px 14px; border-radius: 14px; background: var(--screen); color: #fff; display: grid; grid-template-columns: auto 1fr; column-gap: 6px; align-items: baseline; }
+.meter-n { font: 700 30px/1 var(--mono); color: var(--screen-ink); font-variant-numeric: tabular-nums; }
+.meter-u { font-size: 12px; opacity: 0.7; }
+.meter-l { grid-column: 1 / -1; font-size: 11.5px; opacity: 0.75; margin-top: 4px; }
+
+/* Librariusjm */
+.lib { display: grid; grid-template-columns: minmax(130px, 0.7fr) minmax(0, 1.6fr); gap: 10px; }
+.lib-objects { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.lib-objects button {
+  width: 100%; display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 12px; cursor: pointer;
+  border: 1px solid transparent; background: none; text-align: left; font-weight: 600; font-size: 13.5px;
+}
+.lib-objects button:hover { background: var(--hl); }
+.lib-objects button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.9); border-color: var(--edge-low); box-shadow: inset 0 1px 0 #fff; }
+.kind { flex: none; min-width: 62px; padding: 1px 6px; border-radius: 6px; text-align: center; font: 600 10.5px/1.5 system-ui, sans-serif; }
+.k-module { background: var(--k-module-bg); color: var(--k-module); }
+.k-class { background: var(--k-class-bg); color: var(--k-class); }
+.k-function { background: var(--k-function-bg); color: var(--k-function); }
+.k-value { background: var(--k-value-bg); color: var(--k-value); }
+.lib-code {
+  margin: 0; padding: 12px 0; border-radius: 14px; overflow: auto;
+  background: var(--screen); color: #E9E2F0; font: 12.5px/1.65 var(--mono);
+  counter-reset: ln; white-space: normal; /* the newlines between lines are not lines */
+}
+.lib-code .ln { display: block; padding: 0 14px 0 0; white-space: pre; transition: background-color 200ms ease, opacity 200ms ease; }
+.lib-code .ln::before { counter-increment: ln; content: counter(ln); display: inline-block; width: 30px; margin-right: 10px; text-align: right; opacity: 0.4; }
+.lib-code.focused .ln { opacity: 0.38; }
+.lib-code .ln.on { opacity: 1; background: rgba(255, 255, 255, 0.09); box-shadow: inset 3px 0 0 var(--screen-ink); }
+.install { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.7); border: 1px solid var(--edge-low); }
+.install code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: 11.5px; color: var(--muted); }
+
+/* Bithesis */
+.scope { position: relative; border-radius: 16px; overflow: hidden; background: var(--screen); aspect-ratio: 16 / 9; }
+.scope canvas { display: block; width: 100%; height: 100%; }
+.scope-readout {
+  position: absolute; left: 12px; bottom: 10px; font: 600 12px var(--mono); color: var(--screen-ink);
+  padding: 2px 8px; border-radius: 6px; background: rgba(0, 0, 0, 0.3);
+}
+.scope-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.slider { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); flex: 1; min-width: 140px; }
+.slider input { flex: 1; accent-color: var(--accent); }
+
+/* Rhacophorus */
+.term { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 1px; border-radius: 16px; overflow: hidden; background: rgba(255, 255, 255, 0.12); }
+.term-col { background: var(--screen); color: #E9E2F0; padding: 12px 14px; min-height: 250px; font: 12px/1.6 var(--mono); }
+.term-h { font: 700 10.5px system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; margin-bottom: 10px; }
+.term-said { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.tag-hook { font-size: 10px; padding: 0 6px; border-radius: 4px; background: #3A2F4A; color: #CDB8F0; }
+.term-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.term-log li { display: grid; grid-template-columns: 1fr auto; gap: 8px; animation: log-in 260ms var(--ease); }
+.term-log li .who { opacity: 0.55; display: block; font-size: 11px; }
+.term-log .mark { font-weight: 700; white-space: nowrap; }
+.term-log .ok { color: #8FD6A6; }
+.term-log .tag { color: #CDB8F0; }
+.term-log .bad { color: #FF9C8F; }
+.term-log li.bad-row { background: rgba(255, 110, 90, 0.12); border-radius: 6px; padding: 2px 6px; margin: 0 -6px; box-shadow: inset 3px 0 0 #FF7A6A; }
+@keyframes log-in { from { opacity: 0; transform: translateY(6px); } }
+.verdict {
+  padding: 10px 14px; border-radius: 14px; font-size: 14px;
+  background: #FDECEA; color: #7A1F16; border: 1px solid rgba(179, 38, 30, 0.25);
+  animation: log-in 300ms var(--ease);
+}
+#replay { align-self: flex-start; }
+
+/* ===================== Reveal ===================== */
+
+/* A slide fades, and its content rises as one block as it arrives: from below going forward, from above going back.
+   One layer moves, not a dozen, and the glass stays put so its frost stays aligned. */
+.js .card-in { transform: translateY(var(--rise, 14px)); transition: transform 460ms var(--ease); }
+#deck[data-dir="back"] { --rise: -14px; }
+.js .slide.on .card-in { transform: none; transition-delay: 40ms; }
+
+
+/* ===================== Small screens ===================== */
+
+@media (max-width: 1000px) {
+  .card-in.split { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .method { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px), (max-height: 620px) {
+  #deck.stage { inset: 68px 10px 60px; width: auto; height: auto; border-radius: 22px; }
+  .card-in { padding: 22px 18px; }
+  .hud-dots, .hud-keys { display: none; }
+  .hud-tools .seg button { padding: 5px 9px; }
+  #present { display: none; }
+  .method { grid-template-columns: 1fr; }
+  .lib { grid-template-columns: 1fr; }
+  .swatches { grid-template-columns: 1fr 1fr; }
+  .term { grid-template-columns: 1fr; }
+  .term-col { min-height: 0; }
+}
+
+/* ===================== Preferences ===================== */
+
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .park, .cover::before { animation: none; }
-  *, *::before, *::after {
-    transition-duration: 0s !important;
-  }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .card-in { opacity: 1; transform: none; }
 }
-
-/* -------- MOBILE FRIENDLY -------- */
-/* When the screen is narrow (phones), stack things vertically and shrink the border */
-@media (max-width: 600px) {
-  :root {
-    --frame: 16px;
-  }
-  .cover {
-    padding: 0.75rem 1rem 0.25rem;
-  }
-  .navbar {
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-  .nav-links a {
-    margin: 0 0.6rem;
-  }
-  .hero {
-    padding: 4rem 0.5rem 3rem;
-  }
-  .section {
-    margin-bottom: 1.25rem;
-    padding: 1.75rem 1.25rem;
-  }
+/* Windows high contrast: the system's own colours on a plain page; pictures go. */
+@media (forced-colors: active) {
+  .flowers, .vignette, .frost { display: none !important; }
+  .glass, .demo, .tile, .stats > div { border: 1px solid CanvasText; }
+  .seg button[aria-pressed="true"], .pill[aria-pressed="true"], .theme-card[aria-pressed="true"] { outline: 2px solid Highlight; }
+}
+@media print {
+  html, body { height: auto; overflow: visible; }
+  #deck.stage { position: static; width: auto; height: auto; }
+  .hud, .flowers, .vignette, .frost { display: none !important; }
+  .slide { position: static; opacity: 1; visibility: visible; break-after: page; }
+  .card-in { position: static; overflow: visible; }
+  .js .card-in { opacity: 1; transform: none; }
 }

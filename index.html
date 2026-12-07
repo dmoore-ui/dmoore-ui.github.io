@@ -1,181 +1,286 @@
 <!DOCTYPE html>
-<!--
-  ============================================================
-  PORTFOLIO STARTER TEMPLATE
-  ============================================================
-  How to use this file:
-  1. Replace anything in [SQUARE BRACKETS] with your own info.
-  2. Save the file.
-  3. Refresh your browser to see changes.
-
-  Tip: Search for "REPLACE" to find every spot you need to edit.
-  ============================================================
--->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- REPLACE: This shows in the browser tab -->
-  <title>Dj — Portfolio</title>
-
-  <!-- This links your styles.css file to this page -->
+  <title>Dj — dmoore-ui</title>
+  <meta name="description" content="Dj's projects and where each one stands: Librariusjm, Bithesis, Rhacophorus, and the JayGUI design language they share." />
+  <meta name="theme-color" content="#B9D6EE" />
+  <!-- Pick the theme before first paint: Graffiti Bridge unless the visitor chose Floral. -->
+  <script>
+    (function () { var t = 'graffiti'; try { t = localStorage.getItem('dmooreui.theme') || t; } catch (e) {} if (t !== 'floral') document.documentElement.dataset.theme = t; })();
+  </script>
   <link rel="stylesheet" href="styles.css" />
-
-  <!-- Paints the drifting flowers and the confetti. "defer" runs it after the page loads. -->
-  <script src="script.js" defer></script>
 </head>
 
 <body>
+  <!-- JayGUI's backdrop: the flower field (js/jaygui.js moves it) and its light. -->
+  <div class="flowers" id="flowers" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
 
-  <!-- ===================== DRIFTING BACKDROP ===================== -->
-  <!-- A field of white and grey flowers behind everything. Styled under "THE FLOWER BORDER". -->
-  <div class="backdrop" aria-hidden="true"><div class="park"></div></div>
-
-  <!-- A faint sheet of glass laid over the whole page. It ignores clicks. -->
-  <div class="glass-sheet" aria-hidden="true"></div>
-
-  <!-- ===================== THE COVER ===================== -->
-  <!-- The purple panel in the middle. Everything you read sits inside it. -->
-  <div class="cover">
-
-  <!-- ===================== NAVIGATION ===================== -->
-  <nav class="navbar glass">
-    <!-- REPLACE: your name or a logo/initials -->
-    <a href="#top" class="nav-logo">DJ!!!!</a>
-
-    <!-- These links jump to sections further down the page -->
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact"> Contact </a>
+  <!-- ===================== HUD ===================== -->
+  <header class="hud hud-top">
+    <button type="button" class="glass hud-brand" data-go="0"><span class="orb" aria-hidden="true"></span>dmoore-ui</button>
+    <div class="glass hud-tools">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-pick="graffiti" aria-pressed="true">Graffiti Bridge</button>
+        <button type="button" data-theme-pick="floral" aria-pressed="false">Floral</button>
+      </div>
+      <button type="button" class="pill" id="present" title="Full screen (F)">Present</button>
     </div>
-  </nav>
-
-  <!-- ===================== HERO / INTRO ===================== -->
-  <header id="top" class="hero">
-    <!-- REPLACE: your name -->
-    <h1>Hi, I'm <span>Dj</span></h1>
-
-    <!-- REPLACE: one sentence about who you are -->
-    <p class="tagline">Tech developer building tools for a safer future. </p>
-
-    <a href="#projects" class="button">Tap in</a>
   </header>
 
-  <!-- ===================== ABOUT ===================== -->
-  <section id="about" class="section glass">
-    <h2>About Me</h2>
-    <!-- REPLACE: 2-3 sentences about your background, goals, and what you're learning -->
-    <p>
-      Unique thinker with a lifelong love of digital tools and using them to close accessibility gaps. 
-      Skilled in troubleshooting, team collaboration, and delivering people first solutions. Currently completing a tech training program with hands-on experience in
-      project-based learning, managing over 70,000 lines of SQL Data and business applications. Passionate about continuous innovation and working on project teams.
+  <nav class="hud hud-dots" aria-label="Slides" id="dots"></nav>
 
-    </p>
-
-    <h3>Skills</h3>
-    <!-- REPLACE: add or remove skills as a simple list -->
-    <ul class="skills-list">
-      <li>HTML</li>
-      <li>CSS</li>
-      <li>JavaScript</li>
-      <li>Github</li>
-      <li>Structured Query Language (SQL)</li>
-      <li>Python</li>
-      <li>Microsoft Visual Studio Code IDE</li>
-      <li>Microsoft Suite: 365</li>
-    </ul>
-
-    <h3>From my projects</h3>
-    <!-- The stacks used in JayGUI, Openview and Synth -->
-    <ul class="skills-list">
-      <li>C++20</li>
-      <li>Qt 6</li>
-      <li>CMake</li>
-      <li>raylib</li>
-      <li>Audio DSP</li>
-      <li>OpenCV</li>
-      <li>OCR (RapidOCR, ONNX Runtime)</li>
-      <li>pywebview</li>
-      <li>PyInstaller</li>
-    </ul>
-  </section>
-
-  <!-- ===================== PROJECTS ===================== -->
-  <section id="projects" class="section glass">
-    <h2>Projects</h2>
-
-    <div class="project-grid">
-
-      <!-- PROJECT CARD — copy this whole <article> block to add more projects -->
-      <article class="project-card">
-        <span class="project-key">JAY-1</span>
-        <h3>JayGUI</h3>
-        <p>
-          A desktop project-management app modeled on Jira, written in C++20 and Qt 6 for Windows and macOS.
-          Kanban boards with drag-and-drop, sub-tasks, due dates, and rich-text documents whose
-          requirements link to issues. No accounts or server: projects are files you export, import and merge.
-          The glass and spring motion on this page come from it.
-        </p>
-        <ul class="project-tags">
-          <li>C++20</li><li>Qt 6</li><li>CMake</li>
-        </ul>
-        <a href="https://github.com/dmoore-ui/JayGUI" class="project-link">View Project</a>
-      </article>
-
-      <article class="project-card">
-        <span class="project-key">VIEW-1</span>
-        <h3>Openview</h3>
-        <p>
-          An offline comic reader for .cbz, .cbr and .cb7 files. <strong>Scope</strong> glides the camera
-          panel by panel, and the <strong>Bionic Eye</strong> reads each speech balloon with on-device OCR
-          and re-sets the words in bionic type, bolding the start of each word for easier reading.
-          Python core, HTML/CSS interface.
-        </p>
-        <ul class="project-tags">
-          <li>Python</li><li>OpenCV</li><li>OCR</li><li>HTML/CSS</li>
-        </ul>
-        <a href="https://github.com/dmoore-ui/Openview" class="project-link">View Project</a>
-      </article>
-
-      <article class="project-card">
-        <span class="project-key">SYN-1</span>
-        <h3>Synth</h3>
-        <p>
-          A software synthesizer built lesson by lesson in C++ with raylib: a sine oscillator with a live
-          oscilloscope, notes and scales, envelopes, and waveshaping. A timing pass timestamps every key
-          press so notes start at the exact sample, with input read every 1&ndash;2&nbsp;ms at 3% CPU.
-        </p>
-        <ul class="project-tags">
-          <li>C++</li><li>raylib</li><li>Audio DSP</li>
-        </ul>
-        <a href="https://github.com/dmoore-ui/Synth" class="project-link">View Project</a>
-      </article>
-
+  <footer class="hud hud-bottom">
+    <div class="glass hud-count">
+      <button type="button" class="hud-arrow" data-go="prev" aria-label="Previous slide">←</button>
+      <span id="count" aria-live="polite">01 / 07</span><span class="hud-title" id="countTitle">Dj</span>
+      <button type="button" class="hud-arrow" data-go="next" aria-label="Next slide">→</button>
     </div>
-  </section>
-
-  <!-- ===================== CONTACT ===================== -->
-  <section id="contact" class="section glass">
-    <h2>Get In Touch</h2>
-    <p>[Want to work together or just say hi? Reach out.]</p>
-
-    <ul class="contact-list">
-      <!-- REPLACE: your real links. Delete any you don't use. -->
-      <li><a href="mailto:[you@example.com]">Email</a></li>
-      <li><a href="https://github.com/dmoore-ui">GitHub</a></li>
-      <li><a href="[https://linkedin.com/in/yourusername]">LinkedIn</a></li>
-    </ul>
-  </section>
-
-  <!-- ===================== FOOTER ===================== -->
-  <footer class="footer">
-    <!-- REPLACE: your name -->
-    <p>&copy; 2026 Dj. Built with HTML, CSS, and GitHub Pages.</p>
+    <div class="hud-keys" aria-hidden="true">← → · scroll · swipe · F for full screen</div>
+    <div class="progress" aria-hidden="true"><span id="progress"></span></div>
   </footer>
 
-  </div><!-- end .cover -->
+  <!-- One glass stage that never moves; slides crossfade inside it, so its frost is never redrawn. -->
+  <main id="deck" class="glass stage">
 
+    <!-- ===================== 01 · TITLE ===================== -->
+    <section class="slide" id="top" data-title="Dj" aria-label="Slide 1: Dj">
+      <div class="card-in hero">
+        <p class="kicker rise"><span class="num">01</span> dmoore-ui</p>
+        <h1 class="rise">Dj</h1>
+        <p class="lede rise">
+          I make desktop software and the tools around it: a code library you can browse as objects,
+          an audio workstation in Rust, and a monitor that records what AI agents do on a computer.
+        </p>
+        <p class="lede rise">
+          Most of it is unfinished. Each slide says what works today and what doesn't yet.
+        </p>
+        <ul class="stack rise" aria-label="Languages and tools">
+          <li>Rust</li><li>TypeScript</li><li>C++ / Qt</li><li>eBPF</li><li>Web Audio</li><li>Canvas &amp; WebGL</li>
+        </ul>
+        <button type="button" class="pill primary rise" data-go="next">Start <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <!-- ===================== 02 · HOW I WORK ===================== -->
+    <section class="slide" id="how" data-title="How I work" aria-label="Slide 2: How I work">
+      <div class="card-in">
+        <div class="card-head rise">
+          <p class="kicker"><span class="num">02</span> Method</p>
+          <h2>How I work</h2>
+          <p class="lede">I plan and write these projects with Claude, an AI coding agent. To keep that accountable, every repository follows the same four rules.</p>
+        </div>
+        <ol class="method">
+          <li class="tile rise"><span class="tile-n">1</span><h3>The brief is kept word for word</h3><p>The message that started the project is saved and never edited, so later work can be checked against what was actually asked for.</p></li>
+          <li class="tile rise"><span class="tile-n">2</span><h3>Decisions are written down</h3><p>Each choice, such as the language, the threat model or what comes first, is a numbered record with its reason, kept on the project's <code>context</code> branch.</p></li>
+          <li class="tile rise"><span class="tile-n">3</span><h3>Numbers come from real runs</h3><p>Latency, dropouts and frame times are measured on real hardware and saved in the repository. Every figure on these slides comes from one of those runs.</p></li>
+          <li class="tile rise"><span class="tile-n">4</span><h3>Status is stated plainly</h3><p>Each project's state file says what works, what's being built and what's waiting. These slides use the same words.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 03 · JAYGUI ===================== -->
+    <section class="slide" id="jaygui" data-title="JayGUI" aria-label="Slide 3: JayGUI">
+      <div class="card-in split">
+        <div class="copy">
+          <p class="kicker rise"><span class="num">03</span> Design language</p>
+          <h2 class="rise">JayGUI</h2>
+          <p class="lede rise">
+            The flower field behind this page comes from a fixed random seed, so it's the same every time.
+            I first drew it for this site, then used it in JayGUI, an interface in C++ and Qt, and in Librariusjm.
+          </p>
+          <ul class="points rise">
+            <li>Same seed (1857), same flowers, in both C++ and JavaScript.</li>
+            <li>The glass isn't blurred live. Each panel shows a copy of the field that was blurred once, which keeps the page at 60 fps.</li>
+            <li>Animations ease in without overshooting, and they stop if your system asks for reduced motion.</li>
+            <li>Colour is never the only signal. A state also gets a word, a shape or an outline.</li>
+          </ul>
+          <div class="state rise">
+            <p><span class="badge badge-live">In use</span> in Librariusjm and on this page.</p>
+          </div>
+        </div>
+        <div class="demo rise" aria-label="This page's theme and colours">
+          <div class="demo-label">This page, live</div>
+          <div class="swatches" id="swatches"></div>
+          <div class="theme-cards">
+            <button type="button" class="theme-card" data-theme-pick="graffiti" aria-pressed="true">
+              <span class="tc-paint tc-graffiti" aria-hidden="true"></span>
+              <strong>Graffiti Bridge</strong><span>Sky tint, leaf greens, brick accent</span>
+            </button>
+            <button type="button" class="theme-card" data-theme-pick="floral" aria-pressed="false">
+              <span class="tc-paint tc-floral" aria-hidden="true"></span>
+              <strong>Floral</strong><span>Milky glass, plum shadow, rose accent</span>
+            </button>
+          </div>
+          <div class="meter">
+            <div><span class="meter-n" id="fps">—</span><span class="meter-u">fps</span><span class="meter-l">this page, measured now</span></div>
+            <div><span class="meter-n">2.2</span><span class="meter-u">px/s</span><span class="meter-l">the field's drift, in whole pixels</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 04 · LIBRARIUSJM ===================== -->
+    <section class="slide" id="librariusjm" data-title="Librariusjm" aria-label="Slide 4: Librariusjm">
+      <div class="card-in split">
+        <div class="copy">
+          <p class="kicker rise"><span class="num">04</span> Node &amp; TypeScript · open source</p>
+          <h2 class="rise">Librariusjm</h2>
+          <p class="lede rise">
+            A local library for your code. Clone it onto any computer and the library comes with it.
+            It reads each file into its functions, classes and tables, so you can browse code as objects.
+            Nothing is uploaded.
+          </p>
+          <ul class="points rise">
+            <li>Also includes a 3D Workshop view of the code, lessons for each language, and a small editor.</li>
+            <li>On a 5,462-object library, draw calls dropped from 481 to 204 and a frame from 158 ms to 86 ms, measured on a CPU-only renderer.</li>
+          </ul>
+          <div class="state rise">
+            <p><span class="badge badge-live">Released</span> Version 1.0. Installs on macOS, Linux and Windows.</p>
+            <p><span class="badge badge-wait">Not yet</span> Panes you can detach and rearrange are planned but not started.</p>
+          </div>
+          <div class="actions rise">
+            <a class="pill primary" href="https://github.com/dmoore-ui/Librariusjm">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="demo rise" aria-label="Mock-up of the objects view">
+          <div class="demo-label">Mock-up of the objects view · click one</div>
+          <div class="lib">
+            <ul class="lib-objects" id="libObjects">
+              <li><button type="button" data-lines="1-9" aria-pressed="true"><span class="kind k-module">module</span>shelf.js</button></li>
+              <li><button type="button" data-lines="1" aria-pressed="false"><span class="kind k-value">value</span>LIMIT</button></li>
+              <li><button type="button" data-lines="3-6" aria-pressed="false"><span class="kind k-class">class</span>Shelf</button></li>
+              <li><button type="button" data-lines="5" aria-pressed="false"><span class="kind k-function">function</span>Shelf.add</button></li>
+              <li><button type="button" data-lines="8-9" aria-pressed="false"><span class="kind k-function">function</span>open</button></li>
+            </ul>
+            <pre class="lib-code" id="libCode" aria-label="shelf.js"><code><span class="ln">const LIMIT = 500;</span>
+<span class="ln"></span>
+<span class="ln">export class Shelf {</span>
+<span class="ln">  constructor(name) { this.name = name; this.books = []; }</span>
+<span class="ln">  add(book) { if (this.books.length &lt; LIMIT) this.books.push(book); }</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">export function open(path) {</span>
+<span class="ln">  return new Shelf(path.split('/').pop()); }</span></code></pre>
+          </div>
+          <div class="install">
+            <code id="installCmd">curl -fsSL https://raw.githubusercontent.com/dmoore-ui/Librariusjm/main/install.sh | sh</code>
+            <button type="button" class="pill small" id="copyInstall">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 05 · BITHESIS ===================== -->
+    <section class="slide" id="bithesis" data-title="Bithesis" aria-label="Slide 5: Bithesis">
+      <div class="card-in split">
+        <div class="copy">
+          <p class="kicker rise"><span class="num">05</span> Rust · macOS &amp; Linux</p>
+          <h2 class="rise">Bithesis</h2>
+          <p class="lede rise">
+            A planned audio workstation: recording and mixing, a synthesizer and a live looper, all sharing one engine.
+            It's written in Rust and calls each operating system's audio interface directly.
+          </p>
+          <ul class="points rise">
+            <li>Priorities, in order: never crash, then never glitch the audio, then never lose work.</li>
+            <li>Every audio callback runs under RealtimeSanitizer, a tool that flags code that could stall the audio thread.</li>
+          </ul>
+          <div class="stats rise">
+            <div><span class="stat-n">0</span><span class="stat-l">dropouts in a 5-minute live monitoring run on a MacBook Air</span></div>
+            <div><span class="stat-n">44<small>ms</small></span><span class="stat-l">speaker-to-mic latency, measured. Core Audio reported 24.</span></div>
+          </div>
+          <div class="state rise">
+            <p><span class="badge badge-build">In progress</span> Sprint 1: proving the audio engine on the Mac.</p>
+            <p><span class="badge badge-wait">Not yet</span> No interface, recording, synth or looper exists yet.</p>
+          </div>
+        </div>
+        <div class="demo rise" aria-label="Oscilloscope demo">
+          <div class="demo-label">Oscilloscope demo</div>
+          <div class="scope">
+            <canvas id="scope" aria-label="Oscilloscope trace of the selected wave"></canvas>
+            <div class="scope-readout" id="scopeReadout">220 Hz · A3 · sine</div>
+          </div>
+          <div class="scope-controls">
+            <div class="seg" role="group" aria-label="Wave shape" id="waveShape">
+              <button type="button" data-wave="sine" aria-pressed="true">Sine</button>
+              <button type="button" data-wave="triangle" aria-pressed="false">Triangle</button>
+              <button type="button" data-wave="sawtooth" aria-pressed="false">Saw</button>
+              <button type="button" data-wave="square" aria-pressed="false">Square</button>
+            </div>
+            <label class="slider">Pitch
+              <input type="range" id="pitch" min="0" max="36" value="24" step="1" aria-describedby="scopeReadout" />
+            </label>
+            <button type="button" class="pill" id="listen" aria-pressed="false">▶ Listen</button>
+          </div>
+          <p class="demo-note">This runs in your browser with Web Audio, not Bithesis. With sound off it draws the ideal wave. With sound on it draws the browser's actual output, which is why the square and saw show small ripples at the edges.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 06 · RHACOPHORUS ===================== -->
+    <section class="slide" id="rhacophorus" data-title="Rhacophorus" aria-label="Slide 6: Rhacophorus">
+      <div class="card-in split">
+        <div class="copy">
+          <p class="kicker rise"><span class="num">06</span> Rust · eBPF</p>
+          <h2 class="rise">Rhacophorus</h2>
+          <p class="lede rise">
+            A monitor for people who don't fully trust AI agents. It watches file and process activity at the kernel level
+            and records who made each change: you, another person, or a specific agent.
+          </p>
+          <ul class="points rise">
+            <li>The agent's first process gets a tag, and the kernel copies it to every process started from it, including background ones.</li>
+            <li>It compares what the agent reported doing with what the kernel recorded, and flags any difference.</li>
+            <li>Events it misses are counted and shown, not hidden.</li>
+          </ul>
+          <div class="state rise">
+            <p><span class="badge badge-build">Design stage</span> Small test programs ("spikes") on a real Linux kernel proved tag inheritance, file-change capture including <code>io_uring</code>, and reading Claude Code's hook data.</p>
+            <p><span class="badge badge-wait">Not yet</span> No product code. macOS and Windows support is designed but not built.</p>
+          </div>
+        </div>
+        <div class="demo rise" aria-label="Mock-up: reported versus recorded">
+          <div class="demo-label">Mock-up, not real output</div>
+          <div class="term">
+            <div class="term-col">
+              <div class="term-h">Agent reported</div>
+              <div class="term-said"><span class="tag-hook">hook</span> Edit <code>src/lib.rs</code></div>
+            </div>
+            <div class="term-col">
+              <div class="term-h">Kernel recorded</div>
+              <ol class="term-log" id="termLog"></ol>
+            </div>
+          </div>
+          <div class="verdict" id="verdict" hidden>
+            <strong>1 difference:</strong> <code>~/.bashrc</code> was changed by a process the agent started, and the agent didn't report it.
+          </div>
+          <button type="button" class="pill" id="replay">↻ Replay</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 07 · CONTACT ===================== -->
+    <section class="slide" id="contact" data-title="Contact" aria-label="Slide 7: Contact">
+      <div class="card-in hero">
+        <p class="kicker rise"><span class="num">07</span> Contact</p>
+        <h2 class="rise big">Contact</h2>
+        <p class="lede rise">
+          Bithesis and Rhacophorus are in private repositories while they're unfinished. If you'd like to see the code,
+          the decision records or the measurements, message me on LinkedIn and I'll walk you through them.
+        </p>
+        <div class="actions rise">
+          <a class="pill primary" href="https://www.linkedin.com/in/darryl-j-794105442/">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="pill" href="https://github.com/dmoore-ui">GitHub · dmoore-ui <span aria-hidden="true">↗</span></a>
+          <a class="pill" href="https://github.com/dmoore-ui/Librariusjm">Librariusjm <span aria-hidden="true">↗</span></a>
+          <button type="button" class="pill" data-go="0">↺ Back to the start</button>
+        </div>
+        <p class="fine rise">Written by hand in HTML, CSS and JavaScript. No framework, no build step.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/jaygui.js"></script>
+  <script src="js/deck.js"></script>
 </body>
 </html>
