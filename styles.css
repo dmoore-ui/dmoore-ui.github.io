@@ -356,6 +356,11 @@ h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.01em; }
   border: 1.5px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 13px; font-family: Georgia, serif; font-style: italic;
 }
 
+/* With Claude / With a team: the two method slides show one set of words at a time. */
+.mode-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+#deck:not([data-mode="team"]) .m-team, #deck[data-mode="team"] .m-ai { display: none; }
+.mode-switch button { font-size: 12.5px; }
+
 /* ===================== Demos ===================== */
 
 .demo {

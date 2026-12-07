@@ -144,6 +144,17 @@
     if (id === 'rhacophorus') rhaco.play(); else rhaco.stop();
   }
 
+  /* ===================== With Claude / With a team ===================== */
+
+  // Slides 2 and 3 can show how each rule and check is done with Claude, or by a team of people.
+  // One switch state for both slides, so flipping it on one flips the other.
+  function setMode(m) {
+    deck.dataset.mode = m;
+    document.querySelectorAll('[data-mode-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modePick === m)));
+  }
+  document.querySelectorAll('[data-mode-pick]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.modePick)));
+  setMode('ai');
+
   /* ===================== JayGUI: a live frame meter ===================== */
 
   const fps = (() => {

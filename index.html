@@ -71,18 +71,26 @@
     <section class="slide" id="how" data-title="How I work" aria-label="Slide 2: How I work">
       <div class="card-in">
         <div class="card-head">
-          <p class="kicker"><span class="num">02</span> Method</p>
+          <div class="mode-row"><p class="kicker"><span class="num">02</span> Method</p>
+          <div class="seg mode-switch" role="group" aria-label="Who does the work">
+            <button type="button" data-mode-pick="ai" aria-pressed="true">With Claude</button>
+            <button type="button" data-mode-pick="team" aria-pressed="false">With a team</button>
+          </div></div>
           <h2>How I work</h2>
-          <p class="lede">
+          <p class="lede m-ai">
             I build these with Claude, an AI that writes code with me. An AI can sound sure of itself even when it's wrong,
             so every project follows four rules that make the work easy to check.
           </p>
+          <p class="lede m-team">
+            The same rules work with a team of people. I'm the product owner: I set the goal, put the work in order and
+            make the final call. Each rule is carried out by the team, and none of them need an AI.
+          </p>
         </div>
         <ol class="method">
-          <li class="tile"><span class="tile-n">1</span><h3>Keep the first request</h3><p>The message that started the project is saved and never changed. Anyone can compare what got built with what was asked for.</p></li>
-          <li class="tile"><span class="tile-n">2</span><h3>Write down big choices</h3><p>When we choose something, like which language to write it in, we write down what we chose and why.</p></li>
-          <li class="tile"><span class="tile-n">3</span><h3>Measure, don't guess</h3><p>If a slide says something is fast or reliable, that number came from a real test on a real computer.</p></li>
-          <li class="tile"><span class="tile-n">4</span><h3>Say where things stand</h3><p>Every project keeps a page saying what works, what's being built and what's waiting. These slides use the same words.</p></li>
+          <li class="tile"><span class="tile-n">1</span><h3>Keep the first request</h3><p class="m-ai">The message that started the project is saved and never changed. Anyone can compare what got built with what was asked for.</p><p class="m-team">The client's or team's original request is saved word for word, so anyone who joins later can check the work against what was really asked.</p></li>
+          <li class="tile"><span class="tile-n">2</span><h3>Write down big choices</h3><p class="m-ai">When we choose something, like which language to write it in, we write down what we chose and why.</p><p class="m-team">Each decision gets a short record: what we chose, who chose it and why. New teammates read the record instead of re-arguing it.</p></li>
+          <li class="tile"><span class="tile-n">3</span><h3>Measure, don't guess</h3><p class="m-ai">If a slide says something is fast or reliable, that number came from a real test on a real computer.</p><p class="m-team">A claim in a demo or status update needs a test result behind it, run by a teammate on real hardware.</p></li>
+          <li class="tile"><span class="tile-n">4</span><h3>Say where things stand</h3><p class="m-ai">Every project keeps a page saying what works, what's being built and what's waiting. These slides use the same words.</p><p class="m-team">One shared status page says what works, what's in progress and what's blocked, so nobody has to ask around.</p></li>
         </ol>
         <details class="eng">
           <summary>For engineers</summary>
@@ -95,34 +103,43 @@
     <section class="slide" id="testing" data-title="Testing" aria-label="Slide 3: Testing">
       <div class="card-in">
         <div class="card-head">
-          <p class="kicker"><span class="num">03</span> Testing</p>
+          <div class="mode-row"><p class="kicker"><span class="num">03</span> Testing</p>
+          <div class="seg mode-switch" role="group" aria-label="Who does the work">
+            <button type="button" data-mode-pick="ai" aria-pressed="true">With Claude</button>
+            <button type="button" data-mode-pick="team" aria-pressed="false">With a team</button>
+          </div></div>
           <h2>Testing after each sprint</h2>
-          <p class="lede">
+          <p class="lede m-ai">
             Work happens in short bursts called sprints: one goal, three and a half days at most.
             Before a sprint counts as finished, the work has to pass four checks.
+          </p>
+          <p class="lede m-team">
+            With a team, a sprint runs the same way: one goal, three and a half days at most, and four checks
+            before it counts as finished. Each check is done by a person.
           </p>
         </div>
         <ol class="method">
           <li class="tile"><span class="tile-n">1</span><h3>Re-read every change</h3>
-            <p>Every file that changed is read again as it is now, not from memory, against a written checklist of common mistakes.</p>
+            <p class="m-ai">Every file that changed is read again as it is now, not from memory, against a written checklist of common mistakes.</p><p class="m-team">A teammate who didn't write the change reviews it against the same checklist. Nobody approves their own work.</p>
             <details class="eng"><summary>Details</summary><p>Reviewed from <code>git diff &lt;sprint-start&gt;..HEAD</code>. The checklist hunts silent failures, duplication, edge cases (a device unplugged mid-run, a full disk, huge files), portability and leaked credentials. Bithesis adds real-time safety (nothing on the audio thread may block or allocate) and atomic saves.</p></details>
           </li>
           <li class="tile"><span class="tile-n">2</span><h3>Break it on purpose</h3>
-            <p>Each new safety feature is broken once, on purpose. If no test notices, the test isn't good enough yet.</p>
+            <p class="m-ai">Each new safety feature is broken once, on purpose. If no test notices, the test isn't good enough yet.</p><p class="m-team">Teammates try to break it in unexpected ways: strange inputs, unplugging things mid-use, using it like a first-timer. Each break they find becomes a test.</p>
             <details class="eng"><summary>Details</summary><p>A mutation run for every new safety behaviour. A bug fix needs a test that failed before the fix and passes after it. Builds and tests must pass; for Bithesis, on the Mac and building on Linux.</p></details>
           </li>
           <li class="tile"><span class="tile-n">3</span><h3>Try it for real</h3>
-            <p>The work is shown running on a real computer. For sound, I listen to it on the Mac, and timings are measured several times and reported as a range.</p>
+            <p class="m-ai">The work is shown running on a real computer. For sound, I listen to it on the Mac, and timings are measured several times and reported as a range.</p><p class="m-team">The team demos it to the product owner on real hardware. People listen to anything with sound, and timings are measured more than once.</p>
             <details class="eng"><summary>Details</summary><p>Definition of Done: every testable criterion is demonstrated, by automated tests wherever possible; no known open bugs; no new silent failures. Latency and dropout figures are measured on the target machine, repeated, and reported as a range.</p></details>
           </li>
           <li class="tile"><span class="tile-n">4</span><h3>Decide, then learn</h3>
-            <p>The sprint is then closed, given one extension, or stopped and re-planned. Either way, at least one lesson is written into the project's rulebook.</p>
+            <p class="m-ai">The sprint is then closed, given one extension, or stopped and re-planned. Either way, at least one lesson is written into the project's rulebook.</p><p class="m-team">The product owner closes the sprint, extends it once, or re-plans. Then, in a short retrospective, the team writes at least one lesson into its rulebook.</p>
             <details class="eng"><summary>Details</summary><p>Review gate: Close (goal met), Extend (at most once, up to 3½ more days), or Revisit (unfinished work returns to the backlog). The retrospective must add at least one change to the agent playbook, with evidence.</p></details>
           </li>
         </ol>
         <div class="state">
           <p><span class="badge badge-live">It works</span> The first time this checklist ran, on Rhacophorus, it found 3 hidden bugs and 1 file that had been saved to the project by mistake.</p>
-          <p><span class="badge badge-build">Extra check</span> Rhacophorus also has a second AI reviewer, in a separate chat, that checks the work before every gate and never reviews its own code.</p>
+          <p class="m-ai"><span class="badge badge-build">Extra check</span> Rhacophorus also has a second AI reviewer, in a separate chat, that checks the work before every gate and never reviews its own code.</p>
+          <p class="m-team"><span class="badge badge-build">Extra check</span> In a team, that second reviewer is simply another person, under the same rule Rhacophorus gives its second AI: never review your own code.</p>
         </div>
       </div>
     </section>
