@@ -176,6 +176,77 @@
     setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
   });
 
+  /* ===================== JayGUI app: a tiny board ===================== */
+
+  // Three columns, five cards. Click a card to move it one column along (Done wraps back to To do),
+  // or drag it to any column. Landing in Done throws a few petals, as the real app does.
+  const kanban = (() => {
+    const board = $('kanban');
+    const cards = [
+      { key: 'JAY-1', text: 'Sketch the board', col: 2 },
+      { key: 'JAY-2', text: 'Drag cards between columns', col: 1 },
+      { key: 'JAY-3', text: 'Merge two copies of a project', col: 0 },
+      { key: 'JAY-4', text: 'Write the requirements doc', col: 0 },
+      { key: 'JAY-5', text: 'Pack it for Mac and Windows', col: 0 },
+    ];
+    const NAMES = ['To do', 'In progress', 'Done'];
+    const cols = [...board.querySelectorAll('.kcol')];
+    function render(focusKey) {
+      cols.forEach((c, i) => {
+        const list = cards.filter((k) => k.col === i);
+        c.querySelector('.kcount').textContent = list.length;
+        c.querySelector('ul').innerHTML = list.map((k) =>
+          `<li><button type="button" class="kcard" draggable="true" data-key="${k.key}" aria-label="${k.key}: ${k.text}. In ${NAMES[i]}. Press to move to ${NAMES[(i + 1) % 3]}."><span class="kkey">${k.key}</span>${k.text}</button></li>`).join('');
+      });
+      if (focusKey) { const b = board.querySelector(`[data-key="${focusKey}"]`); if (b) b.focus(); }
+    }
+    function petals(colEl) {
+      if (reduced.matches) return;
+      const box = board.getBoundingClientRect(), r = colEl.getBoundingClientRect();
+      const COLOURS = ['#E58CA8', '#F2C94C', '#E8863A', '#FFFFFF', '#B9A2DC'];
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElement('span');
+        p.className = 'petal';
+        p.style.left = `${r.left - box.left + r.width / 2}px`;
+        p.style.top = `${r.top - box.top + 30}px`;
+        p.style.background = COLOURS[i % COLOURS.length];
+        p.style.setProperty('--dx', `${(Math.random() - 0.5) * 160}px`);
+        p.style.setProperty('--dy', `${-40 - Math.random() * 70}px`);
+        p.style.setProperty('--r', `${Math.random() * 360}deg`);
+        board.appendChild(p);
+        setTimeout(() => p.remove(), 900);
+      }
+    }
+    function move(key, to) {
+      const k = cards.find((c) => c.key === key);
+      if (!k || k.col === to) return;
+      k.col = to;
+      render(key);
+      if (to === 2) petals(cols[2]);
+    }
+    board.addEventListener('click', (e) => {
+      const b = e.target.closest('.kcard');
+      if (b) { const k = cards.find((c) => c.key === b.dataset.key); move(k.key, (k.col + 1) % 3); }
+    });
+    let dragging = null;
+    board.addEventListener('dragstart', (e) => {
+      const b = e.target.closest('.kcard');
+      if (!b) return;
+      dragging = b.dataset.key;
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', dragging);
+      b.classList.add('lifted');
+    });
+    board.addEventListener('dragend', () => { dragging = null; cols.forEach((c) => c.classList.remove('over')); });
+    cols.forEach((c, i) => {
+      c.addEventListener('dragover', (e) => { if (dragging) { e.preventDefault(); c.classList.add('over'); } });
+      c.addEventListener('dragleave', (e) => { if (!c.contains(e.relatedTarget)) c.classList.remove('over'); });
+      c.addEventListener('drop', (e) => { e.preventDefault(); c.classList.remove('over'); if (dragging) move(dragging, i); });
+    });
+    render();
+    return { render };
+  })();
+
   /* ===================== Bithesis: a true-wave scope ===================== */
 
   const scope = (() => {

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dj — dmoore-ui</title>
-  <meta name="description" content="Dj's projects in plain words, with what works today and what doesn't yet: Librariusjm, Bithesis, Rhacophorus, and the JayGUI look they share." />
+  <meta name="description" content="Dj's projects in plain words, with what works today and what doesn't yet: JayGUI, Librariusjm, Bithesis, Rhacophorus, and the look they share." />
   <meta name="theme-color" content="#B9D6EE" />
   <!-- Pick the theme before first paint: Graffiti Bridge unless the visitor chose Floral. -->
   <script>
@@ -37,7 +37,7 @@
   <footer class="hud hud-bottom">
     <div class="glass hud-count">
       <button type="button" class="hud-arrow" data-go="prev" aria-label="Previous slide">←</button>
-      <span id="count" aria-live="polite">01 / 08</span><span class="hud-title" id="countTitle">Dj</span>
+      <span id="count" aria-live="polite">01 / 09</span><span class="hud-title" id="countTitle">Dj</span>
       <button type="button" class="hud-arrow" data-go="next" aria-label="Next slide">→</button>
     </div>
     <div class="hud-keys" aria-hidden="true">← → · scroll · swipe · F for full screen</div>
@@ -52,8 +52,8 @@
       <div class="card-in hero">
         <p class="kicker"><span class="num">01</span> dmoore-ui</p>
         <h1>Dj</h1>
-        <p class="lede">I make computer programs. This deck shows three of them, plus the look they all share.</p>
-        <p class="lede">None of them are finished. Each slide says, in plain words, what works today and what doesn't yet.</p>
+        <p class="lede">I make computer programs. This deck shows four of them, plus the look they all share.</p>
+        <p class="lede">One is finished; the others are still being built. Each slide says, in plain words, what works today and what doesn't yet.</p>
         <div class="tools">
           <span class="tools-label">Tools I use</span>
           <ul class="stack">
@@ -127,19 +127,57 @@
       </div>
     </section>
 
-    <!-- ===================== 04 · JAYGUI ===================== -->
-    <section class="slide" id="jaygui" data-title="JayGUI" aria-label="Slide 4: JayGUI">
+    <!-- ===================== 04 · JAYGUI APP ===================== -->
+    <section class="slide" id="jaygui-app" data-title="JayGUI app" aria-label="Slide 4: JayGUI app">
       <div class="card-in split">
         <div class="copy">
-          <p class="kicker"><span class="num">04</span> The shared look</p>
+          <p class="kicker"><span class="num">04</span> My first finished program</p>
           <h2>JayGUI</h2>
           <p class="lede">
-            JayGUI is the look all my programs share: soft flowers drifting behind frosted glass.
-            The flowers are drawn by code from the same starting number every time, so every program shows the exact same bouquet.
+            A to-do board for projects that lives entirely on your computer. Each task is a card you drag from
+            "to do" to "done". It's the first program I fully finished, and where my design style began.
           </p>
           <ul class="points">
-            <li>The frosted glass is cheap to draw, so pages stay smooth even on slow computers.</li>
-            <li>Movement is calm. If your computer is set to reduce motion, everything holds still.</li>
+            <li>No accounts or internet. People share project files, and JayGUI combines two copies, showing every change first.</li>
+            <li>Tasks can hold documents, and everything saves as you go.</li>
+          </ul>
+          <div class="stats">
+            <div><span class="stat-n">133</span><span class="stat-l">pictures a second while you drag a card</span></div>
+            <div><span class="stat-n">0</span><span class="stat-l">work done by the computer when nothing on screen moves</span></div>
+          </div>
+          <div class="state">
+            <p><span class="badge badge-live">Finished</span> Version 0.6.1, with downloads for Windows and Mac.</p>
+            <p><span class="badge badge-wait">Ideas for later</span> Sprints, file attachments and rules for moving cards.</p>
+          </div>
+          <details class="eng">
+            <summary>For engineers</summary>
+            <p>A C++20 core with no Qt dependency, and a Qt 6 Widgets app. CTest runs <code>core_tests</code> and <code>gui_tests</code>, which drive the real app offscreen through every flow. Motion is critically damped springs on one shared ticker at the display's refresh rate, which stops when nothing moves; cards are cached as pixmaps. Measured with <code>perf_probe</code> on a 64 Hz 1080p display with 72 issues: dragging 133 fps (p95 3.4 ms), idle 0 fps. Packaged with CPack as a Windows ZIP and a universal macOS DMG built by GitHub Actions.</p>
+          </details>
+        </div>
+        <div class="demo" aria-label="Mini board demo">
+          <div class="demo-label">A tiny version · drag a card, or click it</div>
+          <div class="kanban" id="kanban">
+            <div class="kcol" data-col="0"><h4>To do <span class="kcount"></span></h4><ul></ul></div>
+            <div class="kcol" data-col="1"><h4>In progress <span class="kcount"></span></h4><ul></ul></div>
+            <div class="kcol kdone" data-col="2"><h4>Done ✓ <span class="kcount"></span></h4><ul></ul></div>
+          </div>
+          <p class="demo-note" id="kanbanNote">Clicking a card moves it one column along. Landing in Done throws petals, as in the real app.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 05 · JAYGUI ===================== -->
+    <section class="slide" id="jaygui" data-title="The JayGUI look" aria-label="Slide 5: The JayGUI look">
+      <div class="card-in split">
+        <div class="copy">
+          <p class="kicker"><span class="num">05</span> The shared look</p>
+          <h2>The JayGUI look</h2>
+          <p class="lede">
+            The style I designed for the JayGUI app is now the look all my programs share: soft flowers behind frosted glass,
+            drawn by code from the same starting number every time, so every program shows the same bouquet.
+          </p>
+          <ul class="points">
+            <li>It stays smooth even on slow computers, and holds still if your computer is set to reduce motion.</li>
             <li>Colour is never the only clue. Anything shown by colour also gets a word or a shape, so it works for colour-blind people too.</li>
           </ul>
           <div class="state">
@@ -174,11 +212,11 @@
       </div>
     </section>
 
-    <!-- ===================== 05 · LIBRARIUSJM ===================== -->
-    <section class="slide" id="librariusjm" data-title="Librariusjm" aria-label="Slide 5: Librariusjm">
+    <!-- ===================== 06 · LIBRARIUSJM ===================== -->
+    <section class="slide" id="librariusjm" data-title="Librariusjm" aria-label="Slide 6: Librariusjm">
       <div class="card-in split">
         <div class="copy">
-          <p class="kicker"><span class="num">05</span> Open source</p>
+          <p class="kicker"><span class="num">06</span> Open source</p>
           <h2>Librariusjm</h2>
           <p class="lede">
             A library for your code, like a library for books. You keep your programs in it, take it to any computer,
@@ -228,11 +266,11 @@
       </div>
     </section>
 
-    <!-- ===================== 06 · BITHESIS ===================== -->
-    <section class="slide" id="bithesis" data-title="Bithesis" aria-label="Slide 6: Bithesis">
+    <!-- ===================== 07 · BITHESIS ===================== -->
+    <section class="slide" id="bithesis" data-title="Bithesis" aria-label="Slide 7: Bithesis">
       <div class="card-in split">
         <div class="copy">
-          <p class="kicker"><span class="num">06</span> Music software</p>
+          <p class="kicker"><span class="num">07</span> Music software</p>
           <h2>Bithesis</h2>
           <p class="lede">
             A music studio program for recording, mixing, making new sounds and looping. The goal is that it
@@ -277,11 +315,11 @@
       </div>
     </section>
 
-    <!-- ===================== 07 · RHACOPHORUS ===================== -->
-    <section class="slide" id="rhacophorus" data-title="Rhacophorus" aria-label="Slide 7: Rhacophorus">
+    <!-- ===================== 08 · RHACOPHORUS ===================== -->
+    <section class="slide" id="rhacophorus" data-title="Rhacophorus" aria-label="Slide 8: Rhacophorus">
       <div class="card-in split">
         <div class="copy">
-          <p class="kicker"><span class="num">07</span> Safety tool</p>
+          <p class="kicker"><span class="num">08</span> Safety tool</p>
           <h2>Rhacophorus</h2>
           <p class="lede">
             A watchdog for AI helpers. When an AI changes files on your computer, it tells you what it did.
@@ -320,10 +358,10 @@
       </div>
     </section>
 
-    <!-- ===================== 08 · CONTACT ===================== -->
-    <section class="slide" id="contact" data-title="Contact" aria-label="Slide 8: Contact">
+    <!-- ===================== 09 · CONTACT ===================== -->
+    <section class="slide" id="contact" data-title="Contact" aria-label="Slide 9: Contact">
       <div class="card-in hero">
-        <p class="kicker"><span class="num">08</span> Contact</p>
+        <p class="kicker"><span class="num">09</span> Contact</p>
         <h2 class="big">Contact</h2>
         <p class="lede">
           Bithesis and Rhacophorus stay private until they're further along. If you'd like a tour of the code,
